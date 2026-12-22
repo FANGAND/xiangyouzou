@@ -1,7 +1,7 @@
 'use strict';
 
 // 站点离线外壳：在线优先拿最新版本，断网时回退到同源缓存。
-const CACHE_NAME = 'xiangyouzou-v1.4.0-site-1';
+const CACHE_NAME = 'xiangyouzou-v1.4.0-site-2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -14,7 +14,9 @@ const APP_SHELL = [
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL);
+    // 更新时绕过仍在有效期内的旧 HTTP 缓存，保证两个入口与清单一起更新。
+    const requests = APP_SHELL.map(file => new Request(file, { cache: 'reload' }));
+    await cache.addAll(requests);
     await self.skipWaiting();
   })());
 });
@@ -38,7 +40,8 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     try {
-      const response = await fetch(request);
+      const revalidate = request.mode === 'navigate' || request.destination === 'manifest';
+      const response = await fetch(request, revalidate ? { cache: 'no-cache' } : undefined);
       if (response && response.ok) await cache.put(request, response.clone());
       return response;
     } catch (error) {
