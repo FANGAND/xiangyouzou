@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="向右走！——黑白手绘风网页小游戏：新手教程1、新手教程2与“向阳”皮肤奖励。">
+<meta name="description" content="向右走！——黑白手绘风网页小游戏：新手教程1、新手教程2、太平洋与“向阳”皮肤奖励。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="向右走！｜双关卡">
-<meta property="og:description" content="黑白手绘风横版网页小游戏：两个新手教程、15格选关与“向阳”皮肤奖励。">
+<meta property="og:title" content="向右走！｜太平洋">
+<meta property="og:description" content="黑白手绘风横版网页小游戏：两个新手教程、太平洋、15格选关与“向阳”皮肤奖励。">
 <meta property="og:url" content="https://fangand.github.io/xiangyouzou/">
 <meta property="og:image" content="https://fangand.github.io/xiangyouzou/cover.png">
 <link rel="canonical" href="https://fangand.github.io/xiangyouzou/">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="向右走！">
-<title>向右走！｜双关卡</title>
+<title>向右走！｜太平洋</title>
 <style>
 :root{--ink:#101010;--paper:#fff;--muted:#676767;color-scheme:light}
 *{box-sizing:border-box}
@@ -334,7 +334,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       <div class="select-head">
         <span class="select-kicker" aria-hidden="true">SELECT LEVEL</span>
         <h2 class="select-title" id="select-heading">选择关卡</h2>
-        <p class="select-progress" id="select-progress">已通过 0 / 2</p>
+        <p class="select-progress" id="select-progress">已通过 0 / 3</p>
       </div>
       <div id="level-grid" class="level-grid" aria-label="关卡与奖励选择"></div>
       <div class="level-legend" aria-label="状态图例">
@@ -427,20 +427,20 @@ body:not([data-screen="play"]) .play-only{display:none!important}
   }
 
   /* ======================================================================
-   * 00 · 本地存档（无账号；只保存通关/解锁、音效偏好与存档版本）
+   * 00 · 本地存档（通关、解锁、音效和皮肤奖励记录）
    * V1.2 没有更早的正式本地存档；这里仍容忍缺字段/旧版本号与常见旧字段，
    * 读取后一律归一成当前版本，再把兼容结果写回当前 key。
    * ==================================================================== */
   const SAVE_KEY = 'xiangyouzou.save';
-  const SAVE_VERSION = 3;
+  const SAVE_VERSION = 4;
   const LEGACY_SAVE_KEYS = ['xiangyouzou-save', 'xiangyouzou.save.v1'];
   const SKIN_IDS = deepFreeze(['default', 'sunward']);
 
   function defaultSave() {
     return {
       version: SAVE_VERSION,
-      passed: [false, false],
-      unlocked: [true, false],
+      passed: [false, false, false],
+      unlocked: [true, false, false],
       sound: false,
       ownedSkins: ['default'],
       equippedSkin: 'default',
@@ -453,21 +453,22 @@ body:not([data-screen="play"]) .play-only{display:none!important}
   }
 
   function flagSetFrom(value) {
-    const out = [false, false];
+    const out = [false, false, false];
     if (value === undefined || value === null || value === false) return out;
     if (value === true) { out[0] = true; return out; }
     if (typeof value === 'number' && Number.isFinite(value)) {
-      for (let i = 0; i < Math.min(2, Math.max(0, Math.floor(value))); i++) out[i] = true;
+      for (let i = 0; i < Math.min(out.length, Math.max(0, Math.floor(value))); i++) out[i] = true;
       return out;
     }
     const indexOf = key => {
       const token = String(key).trim().toLowerCase();
       if (token === 'first-gap' || token === 'level-1' || token === 'level1' || token === 'first' || token === '第一关') return 0;
       if (token === 'coin-gather' || token === 'level-2' || token === 'level2' || token === 'second' || token === '第二关') return 1;
+      if (token === 'pacific' || token === 'level-3' || token === 'level3' || token === '太平洋') return 2;
       return -1;
     };
     if (Array.isArray(value)) {
-      if (value.length === 2 && value.every(item => typeof item === 'boolean')) return [value[0] === true, value[1] === true];
+      if (value.every(item => typeof item === 'boolean')) return out.map((_, i) => value[i] === true);
       for (const item of value) {
         if (typeof item === 'boolean') continue;
         const index = indexOf(item);
@@ -508,7 +509,9 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       : raw.completedLevels;
     if (typeof passed === 'boolean') passed = passed ? 1 : 0;
     const flags = flagSetFrom(passed);
-    // 第二关只有第一关通过后才可挑战；存档即使写坏/跨版本也不把锁定关系颠倒。
+    const oldVersion = Number(raw.version);
+    if (oldVersion >= 1 && oldVersion < SAVE_VERSION) flags[2] = false;
+    if (flags[2]) flags[1] = true;
     if (flags[1]) flags[0] = true;
     let unlockedRaw = raw.unlocked !== undefined ? raw.unlocked
       : raw.unlockedLevels !== undefined ? raw.unlockedLevels
@@ -516,7 +519,8 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       : raw.highestUnlocked;
     const unlocked = flagSetFrom(unlockedRaw);
     unlocked[0] = true;
-    if (flags[0] || flags[1]) unlocked[1] = true;
+    if (flags[0]) unlocked[1] = true;
+    unlocked[2] = flags[1];
     const soundRaw = raw.sound !== undefined ? raw.sound
       : raw.soundOn !== undefined ? raw.soundOn
       : raw.audioEnabled !== undefined ? raw.audioEnabled : raw.audio;
@@ -587,7 +591,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
 
   /* ======================================================================
    * 01 · 可调配置 cfg（逻辑像素 / 秒 / px/s）
-   * 两关共用移动、跳跃、镜头、动画与金币显示节奏。
+   * 共用移动、跳跃、镜头与动画配置。
    * ==================================================================== */
   const cfg = (() => {
     const value = {
@@ -653,7 +657,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
   const SOLID_EPS = 1e-7;
 
   /* ======================================================================
-   * 02 · 关卡配置 LEVELS（只有前两关；地图与规则各自独立）
+   * 02 · 关卡配置 LEVELS
    * 地形用 [x,y,w,h] 直接表示实体左上角、宽、高；绘制与碰撞都从它派生。
    * 运行时金币/玩家/计时在 createSimulation 中另行创建，不改写此配置。
    * ==================================================================== */
@@ -669,6 +673,31 @@ body:not([data-screen="play"]) .play-only{display:none!important}
   // 第二关：到达旗杆并站在终点地面，且配置金币目标的净计数达到目标。
   function isSecondLevelComplete(body, level, run) {
     return atGoalGround(body, level) && run.coinHud !== null && run.coinHud.collected >= level.coinGoal.target;
+  }
+
+  const PACIFIC_POOL = {
+    left: 470,
+    right: 1762,
+    surface: 432,
+    depth: cfg.player.height / 2,
+    stairWidth: 18,
+    stairCount: 4
+  };
+
+  function pacificGround(pool, width) {
+    const { left, right, surface, depth, stairWidth, stairCount } = pool;
+    const rampWidth = stairWidth * stairCount;
+    const ground = [
+      [0, surface, left, 400],
+      [left + rampWidth, surface + depth, right - left - 2 * rampWidth, 400],
+      [right, surface, width - right, 400]
+    ];
+    for (let i = 0; i < stairCount; i++) {
+      const y = surface + depth * (i + 1) / stairCount;
+      ground.push([left + i * stairWidth, y, stairWidth, 400]);
+      ground.push([right - (i + 1) * stairWidth, y, stairWidth, 400]);
+    }
+    return ground.sort((a, b) => a[0] - b[0]);
   }
 
   const LEVELS = deepFreeze([
@@ -735,8 +764,40 @@ body:not([data-screen="play"]) .play-only{display:none!important}
           return '已收集 ' + run.coinHud.collected + ' / ' + run.coinHud.target;
         }
       }
+    },
+    {
+      id: 'pacific',
+      order: 3,
+      name: '太平洋',
+      width: 2300,
+      spawn: { x: 132, y: PACIFIC_POOL.surface },
+      goal: { x: 2090, y: PACIFIC_POOL.surface },
+      terrain: { ground: pacificGround(PACIFIC_POOL, 2300), blocks: [], platforms: [] },
+      pool: PACIFIC_POOL,
+      movers: {
+        startX: PACIFIC_POOL.left + PACIFIC_POOL.stairCount * PACIFIC_POOL.stairWidth + 148,
+        spacing: 372, width: 220, y: PACIFIC_POOL.surface - 84, height: 20,
+        travel: 260, period: 6.4
+      },
+      coins: [],
+      coinGoal: null,
+      title: { kicker: '', heading: '太平洋', subtitle: '', x: 590, y: 106 },
+      decor: {
+        bushes: [[-12, 0.9], [320, 0.6], [1810, 0.74], [2204, 0.86]],
+        grass: [54, 100, 205, 274, 352, 422, 455, 1783, 1880, 1945, 2034, 2195, 2250],
+        flowers: [74, 212, 405, 1815, 1965, 2220],
+        signs: []
+      },
+      ariaLabel: '太平洋。用方向键移动、跳跃和快落，到达终点。',
+      rule: {
+        isComplete(body, level, run) { return atGoalGround(body, level) && run.pacific.restored; },
+        flagSwayTime: 0.38
+      }
     }
   ]);
+
+  const GRID_LEVELS = Object.freeze([0, 1, null, 2]);
+  const REWARD_CELL = 2;
 
   /* ======================================================================
    * 03 · 地图实体与金币几何
@@ -775,7 +836,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
   }
 
   /* ======================================================================
-   * 04 · 物理：固定步长、分轴碰撞（两关共享）
+   * 04 · 物理：固定步长、分轴碰撞
    * body 坐标 (x, y) 是脚底中心；AABB 为 [x-w/2, y-h, x+w/2, y]。
    * ==================================================================== */
   function clamp(value, min, max) {
@@ -802,7 +863,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     };
   }
 
-  function stepBody(body, input, config, solids, worldWidth) {
+  function stepBody(body, input, config, solids, worldWidth, movingTerrain) {
     const dt = config.time.step;
     const halfW = config.player.width / 2;
     const height = config.player.height;
@@ -835,21 +896,38 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       body.vy = Math.max(body.vy, config.jump.fastFallSpeed);
     }
 
-    // —— X 轴：先移动再解侧面重叠。水平峰值 3.08px/步，小于最薄实体 24px。
-    const intendedX = body.x + body.vx * dt;
+    // —— X 轴：先计入站立平台的位移，再解侧面重叠。
+    const previousX = body.x;
+    const carry = movingTerrain && !jumped ? movingTerrain.carry : 0;
+    const intendedX = previousX + body.vx * dt + carry;
     body.x = clamp(intendedX, halfW, limitX - halfW);
     if (body.x !== intendedX) body.vx = 0;
     for (const solid of solids) {
       const solidBottom = solid.y + solid.h;
       if (body.y <= solid.y || body.y - height >= solidBottom) continue;
       if (body.x + halfW <= solid.x || body.x - halfW >= solid.x + solid.w) continue;
-      if (body.vx > 0) body.x = solid.x - halfW;
+      if (movingTerrain) {
+        const rise = body.y - solid.y;
+        if (startedGrounded && !jumped && solid.kind === 'ground' &&
+            rise > 0 && rise <= movingTerrain.stepHeight + SOLID_EPS) {
+          const clear = !solids.some(other => body.x + halfW > other.x && body.x - halfW < other.x + other.w &&
+            solid.y > other.y && solid.y - height < other.y + other.h);
+          if (clear) {
+            body.y = solid.y;
+            body.vy = 0;
+            continue;
+          }
+        }
+        // 从上一步玩家所处的那侧推出，平台主动靠近时也能解侧碰。
+        const oldSolidX = solid.kind === 'moving-platform' ? solid.x - movingTerrain.dx : solid.x;
+        body.x = previousX < oldSolidX + solid.w / 2 ? solid.x - halfW : solid.x + solid.w + halfW;
+      } else if (body.vx > 0) body.x = solid.x - halfW;
       else if (body.vx < 0) body.x = solid.x + solid.w + halfW;
       body.vx = 0;
     }
 
     // —— Y 轴：从旧边界扫到新边界，选择最先碰到的顶面/底面。
-    // 连续边界扫掠可挡住高速下落，不会穿过 24px 厚的平台。
+    // 连续边界扫掠可挡住高速下落。
     const previousBottom = body.y;
     const previousTop = body.y - height;
     const dy = body.vy * dt + 0.5 * gravity * dt * dt;
@@ -899,7 +977,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
   }
 
   /* ======================================================================
-   * 05 · 会话运行态：游玩 / 暂停 / 失败 / 通关（两关共用）
+   * 05 · 会话运行态：游玩 / 暂停 / 失败 / 通关
    * 地图配置只读；金币、玩家、相机、计数、终点反馈都在这里新建。
    * ==================================================================== */
   function createSimulation(options) {
@@ -909,6 +987,11 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     const rule = opt.rule || map.rule;
     const solids = opt.solids || buildSolids(map);
     const maxCamera = Math.max(0, map.width - config.view.width);
+    const pool = map.id === 'pacific' ? map.pool : null;
+    const movers = pool ? map.movers : null;
+    const contactSteps = Math.round(2 / config.time.step);
+    const restoreSteps = Math.round(0.45 / config.time.step);
+    const halfW = config.player.width / 2;
 
     const sim = {
       config,
@@ -923,6 +1006,8 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       coins: [],
       coinHud: null,
       flagFeedback: null,
+      flagSway: 0,
+      pacific: null,
       goalNotified: false,
       stats: { jumps: 0, landings: 0, coinsPicked: 0, failures: 0, wins: 0, flagNotices: 0 }
     };
@@ -949,7 +1034,15 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       sim.elapsed = 0;
       sim.lastLanding = null;
       sim.flagFeedback = null;
+      sim.flagSway = 0;
       sim.goalNotified = false;
+      sim.pacific = movers ? {
+        inWater: false, wetSteps: 0, restoreSteps: 0, restored: false,
+        platforms: [0, 1].map(i => ({
+          id: 'moving-platform-' + (i + 1), kind: 'moving-platform',
+          x: movers.startX + i * movers.spacing, y: movers.y, w: movers.width, h: movers.height
+        }))
+      } : null;
       sim.stats = { jumps: 0, landings: 0, coinsPicked: 0, failures: 0, wins: 0, flagNotices: 0 };
       sim.coins = map.coinGoal
         ? (map.coins || []).map((coin, index) => ({ id: coin[0], x: coin[1], y: coin[2], value: coin[3], collected: false, collectedAt: null }))
@@ -995,6 +1088,31 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       if (changed) refreshCoinHud();
     }
 
+    function stepPacific(body, input) {
+      const run = sim.pacific;
+      const phase = 2 * Math.PI * sim.elapsed / movers.period;
+      const nextX = movers.startX + movers.travel / 2 * (1 - Math.cos(phase));
+      const dx = nextX - run.platforms[0].x;
+      const riding = body.grounded && run.platforms.some(p =>
+        Math.abs(body.y - p.y) <= SOLID_EPS && body.x + halfW > p.x && body.x - halfW < p.x + p.w);
+      run.platforms.forEach((p, i) => { p.x = nextX + i * movers.spacing; });
+      const events = stepBody(body, input, config, solids.concat(run.platforms), map.width, {
+        dx, carry: riding ? dx : 0, stepHeight: pool.depth / pool.stairCount
+      });
+
+      run.inWater = body.x >= pool.left - SOLID_EPS && body.x <= pool.right + SOLID_EPS &&
+        body.y > pool.surface + SOLID_EPS;
+      if (!run.restored) {
+        if (run.wetSteps === contactSteps) {
+          run.restoreSteps += 1;
+          run.restored = run.restoreSteps >= restoreSteps;
+        } else {
+          run.wetSteps = run.inWater ? run.wetSteps + 1 : 0;
+        }
+      }
+      return events;
+    }
+
     function step(input) {
       const events = [];
       if (sim.phase !== 'playing') return events;
@@ -1006,8 +1124,11 @@ body:not([data-screen="play"]) .play-only{display:none!important}
         if (sim.flagFeedback.remaining <= 1e-9) sim.flagFeedback = null;
       }
 
+      sim.flagSway = Math.max(0, sim.flagSway - dt);
       const body = sim.player;
-      const bodyEvents = stepBody(body, input || {}, config, solids, map.width);
+      const bodyEvents = sim.pacific
+        ? stepPacific(body, input || {})
+        : stepBody(body, input || {}, config, solids, map.width);
       for (const event of bodyEvents) {
         events.push(event);
         if (event.type === 'jump') sim.stats.jumps += 1;
@@ -1034,7 +1155,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
         return events;
       }
 
-      // 每关自己的完成规则；进入终点区域时若未达成，只调用本关的计数提示。
+      // 本关判定是否通过，以及首次触旗时的反馈。
       if (atGoalGround(body, map)) {
         if (rule.isComplete(body, map, sim)) {
           sim.phase = 'won';
@@ -1045,6 +1166,10 @@ body:not([data-screen="play"]) .play-only{display:none!important}
         }
         if (!sim.goalNotified) {
           sim.goalNotified = true;
+          if (rule.flagSwayTime) {
+            sim.flagSway = rule.flagSwayTime;
+            sim.stats.flagNotices += 1;
+          }
           if (typeof rule.incompleteMessage === 'function') {
             const text = rule.incompleteMessage(sim, map);
             sim.flagFeedback = { text, remaining: config.coins.flagNoticeTime };
@@ -1076,7 +1201,16 @@ body:not([data-screen="play"]) .play-only{display:none!important}
         stats: { jumps: sim.stats.jumps, landings: sim.stats.landings, coinsPicked: sim.stats.coinsPicked, failures: sim.stats.failures, wins: sim.stats.wins, flagNotices: sim.stats.flagNotices },
         coins: sim.coins.map(coin => ({ id: coin.id, x: coin.x, y: coin.y, value: coin.value, collected: coin.collected, collectedAt: coin.collectedAt })),
         coinHud: sim.coinHud ? { uncollected: sim.coinHud.uncollected, collected: sim.coinHud.collected, target: sim.coinHud.target } : null,
-        flagFeedback: sim.flagFeedback ? { text: sim.flagFeedback.text, remaining: sim.flagFeedback.remaining } : null
+        flagFeedback: sim.flagFeedback ? { text: sim.flagFeedback.text, remaining: sim.flagFeedback.remaining } : null,
+        flagSway: sim.flagSway,
+        pacific: sim.pacific ? {
+          inWater: sim.pacific.inWater,
+          wetSteps: sim.pacific.wetSteps,
+          restoreSteps: sim.pacific.restoreSteps,
+          restoreProgress: sim.pacific.restoreSteps / restoreSteps,
+          restored: sim.pacific.restored,
+          platforms: sim.pacific.platforms.map(p => ({ ...p }))
+        } : null
       };
     }
 
@@ -1239,9 +1373,33 @@ body:not([data-screen="play"]) .play-only{display:none!important}
    * 05.5 · 皮肤角色绘制（首页 / 皮肤预览 / 奖励 / 关卡共用同一函数）
    * 光芒只由这里画出来，不进入 createSimulation、碰撞体或金币判定。
    * ==================================================================== */
-  function drawSkinCharacter(ctx, skinId, pose, options) {
-    const p = pose || {};
-    const o = options || {};
+  function drawSkinCharacter(ctx, skinId, pose = {}, options = {}) {
+    const progress = options.restoreProgress;
+    if (progress === undefined || progress >= 1) {
+      paintSkinCharacter(ctx, skinId, pose, options, false);
+      return;
+    }
+    if (progress <= 0) {
+      paintSkinCharacter(ctx, skinId, pose, options, true);
+      return;
+    }
+
+    const scale = pose.scale ?? 1;
+    const bottom = pose.y + 5 * scale;
+    const top = pose.y - (skinId === 'sunward' ? 74 : 58) * scale;
+    const cut = bottom + (top - bottom) * progress;
+    const left = pose.x - 48 * scale;
+    for (const [y, height, dark] of [[top, cut - top, true], [cut, bottom - cut, false]]) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(left, y, 96 * scale, height);
+      ctx.clip();
+      paintSkinCharacter(ctx, skinId, pose, options, dark);
+      ctx.restore();
+    }
+  }
+
+  function paintSkinCharacter(ctx, skinId, p, o, dark) {
     const x = p.x || 0;
     const y = p.y || 0;
     const facing = p.facing === -1 ? -1 : 1;
@@ -1253,8 +1411,10 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     const time = p.time || 0;
     const squish = p.squish || 0;
     const sunward = skinId === 'sunward';
-    const ink = sunward && o.silhouette ? '#c9c9c9' : '#101010';
-    const paper = sunward && o.silhouette ? '#c9c9c9' : '#ffffff';
+    const gray = sunward && o.silhouette;
+    const ink = gray ? '#c9c9c9' : dark ? '#000000' : '#101010';
+    const paper = dark ? ink : gray ? ink : '#ffffff';
+    const features = dark ? '#ffffff' : ink;
 
     ctx.save();
     ctx.lineCap = 'round';
@@ -1287,12 +1447,16 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       dab(-26, grounded ? 7 + walk * 4 : -10, 3.5);
       dab(26, grounded ? 4 - walk * 5 : -11, 3.5);
       dab(0, 0, 22); dab(0, 0, 18.6, paper);
+      if (dark) {
+        ctx.lineWidth = 1.2; ctx.strokeStyle = features;
+        ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.stroke();
+      }
       const cycle = cfg.animation.blinkCycle;
       const blinking = o.forceBlink === true || (!o.forceBlink && time % cycle > cycle - cfg.animation.blinkTime);
-      if (blinking) paint('M-8 -4h4m10 0h4', '', 2.5);
-      else paint('M-6 -8v5M8 -8v5', '', 4.3);
-      paint('M-10 2Q1 6 12 2 Q9 14 1 14Q-8 14 -10 2Z', ink, 1.4);
-      paint('M-4 10Q0 7 6 10Q1 15 -4 10', paper, 0);
+      if (blinking) paint('M-8 -4h4m10 0h4', '', 2.5, features);
+      else paint('M-6 -8v5M8 -8v5', '', 4.3, features);
+      paint('M-10 2Q1 6 12 2 Q9 14 1 14Q-8 14 -10 2Z', ink, 1.4, features);
+      if (!dark) paint('M-4 10Q0 7 6 10Q1 15 -4 10', paper, 0);
     } else {
       // “向阳”：白圆脸 + 8 束长短交替、圆润的三角光芒；脸不随奔跑倾斜。
       const leg = grounded ? walk * 9 : 5;
@@ -1337,19 +1501,20 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       ctx.beginPath(); ctx.arc(0, 0, 21.5, 0, Math.PI * 2);
       ctx.fillStyle = paper; ctx.fill();
       ctx.lineWidth = 4.2; ctx.strokeStyle = ink; ctx.stroke();
+      if (dark) { ctx.lineWidth = 1.2; ctx.strokeStyle = features; ctx.stroke(); }
 
       if (!o.silhouette) {
         const cycle = cfg.animation.blinkCycle;
         const blinking = o.forceBlink === true || (o.forceBlink !== false && time % cycle > cycle - cfg.animation.blinkTime);
-        if (blinking) paint('M-12 -2Q-8 1 -4 -2M4 -2Q8 1 12 -2', '', 3);
+        if (blinking) paint('M-12 -2Q-8 1 -4 -2M4 -2Q8 1 12 -2', '', 3, features);
         else {
-          ctx.fillStyle = ink;
+          ctx.fillStyle = features;
           ctx.beginPath(); ctx.ellipse(-8, -3.5, 3.2, 4.8, 0, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.ellipse(8, -3.5, 3.2, 4.8, 0, 0, Math.PI * 2); ctx.fill();
         }
-        dab(-16.7, 6.5, 1.7);
-        dab(16.7, 6.5, 1.7);
-        paint('M-14 2Q0 9 14 2Q11 19 0 19Q-11 19 -14 2Z', ink, 1.2);
+        dab(-16.7, 6.5, 1.7, features);
+        dab(16.7, 6.5, 1.7, features);
+        paint('M-14 2Q0 9 14 2Q11 19 0 19Q-11 19 -14 2Z', ink, 1.2, features);
       }
     }
 
@@ -1428,8 +1593,12 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       });
       grass(x - 9, baseY, 0.62);
     }
-    function flag(x, baseY) {
+    function flag(x, baseY, sway) {
       at(x, baseY, 1, () => {
+        if (sway > 0) {
+          const remaining = sway / map.rule.flagSwayTime;
+          c.rotate(Math.sin((1 - remaining) * 4 * Math.PI) * remaining * 0.055);
+        }
         box(-3, -168, 6, 168); dot(0, -168, 7);
         for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) box(2 + i * 14, -157 + 14 * j, 14, 14, (i + j) % 2 ? PAPER : INK);
         path('M2 -157h84v56H2Z', '', 3);
@@ -1465,11 +1634,14 @@ body:not([data-screen="play"]) .play-only{display:none!important}
 
     function titleCard(title) {
       at(title.x, title.y, 1, () => {
-        path('M-95 -5h29m132 0h29', '', 2.4);
-        words(title.kicker, 0, 0, '900 18px ui-monospace, Consolas, monospace');
+        if (title.kicker) {
+          path('M-95 -5h29m132 0h29', '', 2.4);
+          words(title.kicker, 0, 0, '900 18px ui-monospace, Consolas, monospace');
+        }
         c.save(); c.transform(1, 0, -0.09, 1, 0, 0);
         c.font = '900 54px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'; c.textAlign = 'center';
-        c.lineWidth = 1.5; c.strokeStyle = INK; c.strokeText(title.heading, 0, 72); c.fillText(title.heading, 0, 72);
+        c.lineWidth = 1.5; c.strokeStyle = c.fillStyle = INK;
+        c.strokeText(title.heading, 0, 72); c.fillText(title.heading, 0, 72);
         c.restore();
         path('M-86 88Q-20 81 89 86Q-28 86 -54 94', INK, 1.5);
         if (title.subtitle) words(title.subtitle, 0, 128, '700 20px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif');
@@ -1493,6 +1665,22 @@ body:not([data-screen="play"]) .play-only{display:none!important}
           for (let i = 9; i < w - 4; i += 9) path('M' + i + ' ' + (h - 6) + 'l4 -5', '', 1.6, '#777');
           if (h > 50) path('M16 16h10m5 0h2M' + (w - 17) + ' 24v5m0 5v7', '', 1.6, '#aaa');
         });
+      }
+    }
+
+    function water(run, elapsed, viewX) {
+      const { left, right, surface, depth } = map.pool;
+      const width = right - left;
+      box(left, surface, width, depth, '#e2e2e2');
+      path('M' + left + ' ' + surface + 'h' + width, '', 1.6, '#555');
+      for (const p of run.platforms) {
+        path('M' + (p.x + 14) + ' ' + (surface + 8) + 'q58 2 ' + (p.w - 33) + ' 0', '', 2.5, '#c5c5c5');
+        path('M' + (p.x + 34) + ' ' + (surface + 12) + 'h' + (p.w - 60), '', 1, '#ccc');
+      }
+      for (let x = left + 14; x < right - 36; x += 42) {
+        if (x < viewX - 48 || x > viewX + W) continue;
+        const y = surface + 5 + rand(x) * 12 + Math.sin(elapsed * 1.8 + x * 0.05) * 1.4;
+        path('M' + x + ' ' + y + 'q7 -2 15 0m6 1h' + (3 + rand(x + 16) * 11), '', 1, '#8e8e8e');
       }
     }
 
@@ -1634,14 +1822,18 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       for (const x of map.decor.grass) grass(x, F, 0.45 + 0.52 * rand(x));
       for (const x of map.decor.flowers) flower(x, F, 0.68 + rand(x) * 0.48);
       for (const x of map.decor.signs) sign(x, F);
-      flag(map.goal.x, F);
+      flag(map.goal.x, F, snapshot.flagSway);
 
+      const pacific = snapshot.pacific;
+      if (pacific) water(pacific, snapshot.elapsed, snapshot.cameraX);
       for (const solid of solids) {
         if (solid.x <= snapshot.cameraX + W && solid.x + solid.w >= snapshot.cameraX) land(solid);
       }
+      if (pacific) pacific.platforms.forEach(land);
       for (const coin of snapshot.coins) drawCoin(coin, snapshot.elapsed);
       drawParticles(now);
-      drawSkinCharacter(c, skinId || 'default', Object.assign({ x: snapshot.player.x, y: snapshot.player.y, time: snapshot.elapsed }, snapshot.player));
+      drawSkinCharacter(c, skinId || 'default', { time: snapshot.elapsed, ...snapshot.player },
+        pacific ? { restoreProgress: pacific.restoreProgress } : undefined);
       if (snapshot.flagFeedback) drawFlagFeedback(snapshot.flagFeedback, map.goal.x, map.goal.y);
       c.restore();
 
@@ -1798,25 +1990,21 @@ body:not([data-screen="play"]) .play-only{display:none!important}
 
     /* —— 15 格选关：视觉上只有数字，状态由填充/边框与外侧说明表达 —— */
     function cellModel(i) {
-      if (i === 0) {
-        if (saveState.passed[0]) {
-          return { state: 'passed', kind: 'level', levelIndex: 0, disabled: false, description: '新手教程1 · 已通过', ariaLabel: '新手教程1，已通过，可再次挑战' };
+      const levelIndex = GRID_LEVELS[i];
+      if (Number.isInteger(levelIndex)) {
+        const name = LEVELS[levelIndex].name;
+        if (saveState.passed[levelIndex]) {
+          return { state: 'passed', kind: 'level', levelIndex, disabled: false, description: name + ' · 已通过', ariaLabel: name + '，已通过，可再次挑战' };
         }
-        if (saveState.unlocked[0]) {
-          return { state: 'available', kind: 'level', levelIndex: 0, disabled: false, description: '新手教程1 · 未通过', ariaLabel: '新手教程1，未通过，可挑战' };
+        if (saveState.unlocked[levelIndex]) {
+          return { state: 'available', kind: 'level', levelIndex, disabled: false, description: name + ' · 未通过', ariaLabel: name + '，未通过，可挑战' };
         }
-        return { state: 'locked', kind: 'none', disabled: true, description: '通过上一关解锁', ariaLabel: '第1格，尚未解锁，通过上一关解锁' };
+        if (LEVELS[levelIndex].id === 'pacific') {
+          return { state: 'locked', kind: 'level', levelIndex, disabled: true, description: name + ' · 通过新手教程2解锁', ariaLabel: name + '，尚未解锁，通过新手教程2解锁' };
+        }
+        return { state: 'locked', kind: 'level', levelIndex, disabled: true, description: '通过上一关解锁', ariaLabel: '第' + (i + 1) + '格，尚未解锁，通过上一关解锁' };
       }
-      if (i === 1) {
-        if (saveState.passed[1]) {
-          return { state: 'passed', kind: 'level', levelIndex: 1, disabled: false, description: '新手教程2 · 已通过', ariaLabel: '新手教程2，已通过，可再次挑战' };
-        }
-        if (saveState.unlocked[1]) {
-          return { state: 'available', kind: 'level', levelIndex: 1, disabled: false, description: '新手教程2 · 未通过', ariaLabel: '新手教程2，未通过，可挑战' };
-        }
-        return { state: 'locked', kind: 'none', disabled: true, description: '通过上一关解锁', ariaLabel: '第2格，尚未解锁，通过上一关解锁' };
-      }
-      if (i === 2) {
+      if (i === REWARD_CELL) {
         if (ownsSkin('sunward')) {
           return { state: 'reward-claimed', kind: 'reward', disabled: false, description: '奖励已领取，可再次查看', ariaLabel: '奖励入口“向阳”，奖励已领取，可再次查看' };
         }
@@ -1826,11 +2014,8 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     }
 
     function recommendedCellIndex() {
-      if (saveState.unlocked[1] && !saveState.passed[1]) return 1;
-      if (saveState.unlocked[0] && !saveState.passed[0]) return 0;
-      if (ownsSkin('sunward')) return 2;
-      if (saveState.passed[0]) return 1;
-      return 0;
+      const next = GRID_LEVELS.findIndex(i => Number.isInteger(i) && saveState.unlocked[i] && !saveState.passed[i]);
+      return next >= 0 ? next : GRID_LEVELS.indexOf(LEVELS.length - 1);
     }
 
     function updateGridInfo() {
@@ -1851,8 +2036,8 @@ body:not([data-screen="play"]) .play-only{display:none!important}
         if (model.disabled) el.setAttribute('aria-disabled', 'true');
         else el.removeAttribute('aria-disabled');
       }
-      const cleared = (saveState.passed[0] ? 1 : 0) + (saveState.passed[1] ? 1 : 0);
-      selectProgress.textContent = '已通过 ' + cleared + ' / 2';
+      const cleared = saveState.passed.filter(Boolean).length;
+      selectProgress.textContent = '已通过 ' + cleared + ' / ' + LEVELS.length;
       syncCellTabStops();
       updateGridInfo();
     }
@@ -2153,10 +2338,12 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       drawHomeSkin(performance.now());
     }
 
-    function showSelect(options) {
+    function showSelect(options = {}) {
+      const returnCell = LEVELS[currentLevelIndex]?.id === 'pacific'
+        ? GRID_LEVELS.indexOf(currentLevelIndex) : recommendedCellIndex();
       clearSessionForMenu();
       setScreen('select');
-      activeCellIndex = options && Number.isInteger(options.focusCell) ? Math.max(0, Math.min(14, options.focusCell)) : recommendedCellIndex();
+      activeCellIndex = options.focusCell ?? returnCell;
       hoverCellIndex = -1;
       refreshSelectGrid();
       setActiveCell(activeCellIndex, true);
@@ -2207,7 +2394,12 @@ body:not([data-screen="play"]) .play-only{display:none!important}
             tertiary: '返回选关', tertiaryAction: 'select'
           });
         } else {
-          configureOverlay({ kicker: 'TUTORIAL 02 · CLEAR', title: '新手教程2通过！', primary: '重新挑战', primaryAction: 'restart', secondary: '返回选关', secondaryAction: 'select' });
+          const map = LEVELS[currentLevelIndex];
+          configureOverlay({
+            kicker: currentLevelIndex === 1 ? 'TUTORIAL 02 · CLEAR' : '',
+            title: map.name + '通过！', primary: '重新挑战', primaryAction: 'restart',
+            secondary: '返回选关', secondaryAction: 'select'
+          });
         }
         return true;
       }
@@ -2264,7 +2456,11 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       let changed = false;
       let newlyReward = false;
       if (firstClear) { saveState.passed[index] = true; changed = true; }
-      if (index === 0 && !saveState.unlocked[1]) { saveState.unlocked[1] = true; changed = true; }
+      const next = index + 1;
+      if (next < LEVELS.length && !saveState.unlocked[next]) {
+        saveState.unlocked[next] = true;
+        changed = true;
+      }
       if (firstClear && index === 1 && !ownsSkin('sunward')) {
         // 先保存奖励，再去奖励页：动画期间刷新不会丢奖，也不会再次发奖。
         saveState.ownedSkins = ['default', 'sunward'];
@@ -2318,7 +2514,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       lastCoinStatusKey = null;
       veil.hidden = true;
       canvas.setAttribute('aria-label', map.ariaLabel);
-      progressTrack.setAttribute('aria-label', (index === 0 ? '新手教程1' : '新手教程2') + '行进进度');
+      progressTrack.setAttribute('aria-label', map.name + '行进进度');
       updateHud(session.inspect());
       syncOverlay();
       focusCanvas();
@@ -2403,7 +2599,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       showHome();
     });
     rewardViewSkinButton.addEventListener('click', () => { if (currentScreen === 'reward') showSkin({ preview: 'sunward' }); });
-    rewardBackButton.addEventListener('click', () => { if (currentScreen === 'reward') showSelect({ focusCell: 2 }); });
+    rewardBackButton.addEventListener('click', () => { if (currentScreen === 'reward') showSelect({ focusCell: REWARD_CELL }); });
     rewardReplayButton.addEventListener('click', () => { if (currentScreen === 'reward') startRewardIntro('reopen'); });
 
     resetButton.addEventListener('click', restartCurrentLevel);
@@ -2481,7 +2677,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
         if (code === 'Escape' && !event.repeat) {
           event.preventDefault();
           if (reward && reward.mode === 'intro') skipRewardIntro();
-          else if (reward && reward.mode === 'result') showSelect({ focusCell: 2 });
+          else if (reward && reward.mode === 'result') showSelect({ focusCell: REWARD_CELL });
         }
         return;
       }
@@ -2578,7 +2774,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     const snapshot = liveApp.session ? liveApp.session.inspect() : {
       levelId: null, levelOrder: null, name: null, width: null, goal: null,
       phase: 'menu', cameraX: 0, elapsed: 0, lastLanding: null, player: null,
-      coins: [], coinHud: null, flagFeedback: null, goalNotified: false, stats: null
+      coins: [], coinHud: null, flagFeedback: null, flagSway: 0, pacific: null, goalNotified: false, stats: null
     };
     const veil = $('veil');
     const resume = $('resume');
@@ -2689,7 +2885,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
 
   Object.defineProperty(root, 'ZouYou', {
     value: Object.freeze({
-      version: '1.3.0',
+      version: '1.4.0',
       cfg,
       levels: LEVELS,
       buildSolids,
