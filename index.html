@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="向右走！——黑白手绘风双关卡网页小游戏：跨过断崖、收集金币。">
+<meta name="description" content="向右走！——黑白手绘风网页小游戏：新手教程1、新手教程2与“向阳”皮肤奖励。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="向右走！｜双关卡">
-<meta property="og:description" content="黑白手绘风横版网页小游戏，跨过断崖、收集金币。">
+<meta property="og:description" content="黑白手绘风横版网页小游戏：两个新手教程、15格选关与“向阳”皮肤奖励。">
 <meta property="og:url" content="https://fangand.github.io/xiangyouzou/">
 <meta property="og:image" content="https://fangand.github.io/xiangyouzou/cover.png">
 <link rel="canonical" href="https://fangand.github.io/xiangyouzou/">
-<link rel="manifest" href="./manifest.webmanifest">
+<link id="manifest-link" rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -105,7 +105,7 @@ button{font:inherit;color:inherit}
 @media(max-width:480px){
   .hint span{display:none}
 }
-/* —— V1.2 · 开始页 / 选关 / 场景切换 —— */
+/* —— V1.3 · 开始页 / 15格选关 / 皮肤 / 奖励 —— */
 body:not([data-screen="play"]) .brand{visibility:hidden}
 body:not([data-screen="play"]) .progress-panel{display:none}
 body:not([data-screen="play"]) .hints{visibility:hidden}
@@ -113,48 +113,116 @@ body:not([data-screen="play"]) .play-only{display:none!important}
 .menu-screen{position:absolute;inset:0;z-index:4;overflow:hidden;background:var(--paper);color:var(--ink)}
 .home-art{display:block;width:100%;height:100%;pointer-events:none}
 .home-title{font-family:Arial,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:112px;font-weight:900;fill:var(--ink);letter-spacing:-3px}
-.home-hero .hero-eyes{transform-box:fill-box;transform-origin:center;animation:homeBlink 4.2s infinite}
-.home-hero .hero-leg{transform-box:fill-box;transform-origin:50% 0%}
-.home-hero .hero-leg-a{animation:homeStrideA .52s ease-in-out infinite alternate}
-.home-hero .hero-leg-b{animation:homeStrideB .52s ease-in-out infinite alternate}
-.home-hero .hero-arm-front{transform-box:fill-box;transform-origin:50% 0%;animation:homeStrideB .52s ease-in-out infinite alternate}
-@keyframes homeBlink{0%,92%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.10)}}
-@keyframes homeStrideA{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
-@keyframes homeStrideB{from{transform:rotate(17deg)}to{transform:rotate(-17deg)}}
-.start-button{position:absolute;left:50%;top:53.2%;transform:translate(-50%,-50%);min-width:clamp(150px,15.5cqw,218px);min-height:clamp(48px,5.5cqw,72px);padding:0 clamp(24px,4.2cqw,56px);border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font-family:inherit;font-size:clamp(22px,2.5cqw,34px);font-weight:900;letter-spacing:.18em;line-height:1;cursor:pointer;box-shadow:0 5px 0 #4b4b4b;transition:transform .16s,box-shadow .16s,background .16s}
+.home-hero{display:none}
+.home-skin-overlay{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.start-button{position:absolute;left:50%;top:44.8%;z-index:2;transform:translate(-50%,-50%);min-width:clamp(142px,15.5cqw,218px);min-height:clamp(48px,5.2cqw,68px);padding:0 clamp(24px,4.2cqw,56px);border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font-family:inherit;font-size:clamp(22px,2.45cqw,34px);font-weight:900;letter-spacing:.18em;line-height:1;cursor:pointer;box-shadow:0 5px 0 #4b4b4b;transition:transform .16s,box-shadow .16s,background .16s}
 .start-button:hover{transform:translate(-50%,calc(-50% - 4px));box-shadow:0 10px 0 #4b4b4b;background:#242424}
 .start-button:active{transform:translate(-50%,calc(-50% + 1px));box-shadow:0 3px 0 #4b4b4b}
 .start-button:focus-visible{outline:3px solid var(--ink);outline-offset:5px;background:#242424}
-.start-hint{position:absolute;left:50%;top:62.8%;transform:translateX(-50%);margin:0;color:#525252;font-size:clamp(11px,1.17cqw,15px);font-weight:700;letter-spacing:.04em;line-height:1;white-space:nowrap;pointer-events:none}
+.home-skin-button{position:absolute;left:50%;top:57.9%;z-index:2;transform:translate(-50%,-50%);min-width:clamp(86px,9.4cqw,128px);min-height:clamp(33px,3.55cqw,46px);padding:0 clamp(18px,2.2cqw,30px);border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:clamp(14px,1.45cqw,20px);font-weight:900;letter-spacing:.16em;line-height:1;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .16s,box-shadow .16s,background .16s,color .16s}
+.home-skin-button:hover{transform:translate(-50%,calc(-50% - 3px));box-shadow:0 6px 0 var(--ink);background:var(--ink);color:#fff}
+.home-skin-button:active{transform:translate(-50%,calc(-50% + 1px));box-shadow:0 1px 0 var(--ink)}
+.home-skin-button:focus-visible{outline:3px solid var(--ink);outline-offset:4px;background:var(--ink);color:#fff}
+.start-hint{position:absolute;left:59%;top:66.3%;z-index:2;transform:translateX(-50%);margin:0;color:#525252;font-size:clamp(11px,1.1cqw,15px);font-weight:700;letter-spacing:.04em;line-height:1;white-space:nowrap;pointer-events:none}
 .start-hint kbd{display:inline-block;padding:2px 7px;border:1.5px solid #777;border-radius:5px;font:800 .95em ui-monospace,Consolas,monospace;color:#222;background:#fff}
-.select-view{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(12px,2.15cqw,28px) clamp(18px,4cqw,50px) clamp(11px,1.8cqw,22px)}
-.select-head{flex:none;text-align:center}
-.select-kicker{display:block;color:#555;font:900 clamp(10px,1.05cqw,14px)/1.1 ui-monospace,Consolas,monospace;letter-spacing:.24em}
-.select-title{margin:clamp(2px,.5cqw,6px) 0 0;font-size:clamp(28px,3.65cqw,48px);font-weight:900;letter-spacing:-1.5px;line-height:1.12;transform:skew(-7deg)}
-.level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.8cqw,24px);width:100%;max-width:min(96%,930px);flex:1;min-height:0;margin-top:clamp(11px,1.9cqw,23px)}
-.level-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.45cqw,6px);min-width:0;min-height:0;padding:clamp(8px,1.35cqw,18px) clamp(7px,1.3cqw,16px);border:3px solid var(--ink);border-radius:clamp(14px,1.8cqw,22px);background:var(--paper);color:var(--ink);box-shadow:0 5px 0 var(--ink);cursor:pointer;font-family:inherit;transition:transform .16s,box-shadow .16s,background .16s,color .16s,border-color .16s}
-.level-card:not(:disabled):hover{transform:translateY(-5px);box-shadow:0 10px 0 var(--ink);background:#fafafa}
-.level-card:not(:disabled):focus-visible{transform:translateY(-5px);box-shadow:0 10px 0 var(--ink);outline:3px solid var(--ink);outline-offset:5px}
-.level-card:not(:disabled):active{transform:translateY(1px);box-shadow:0 2px 0 var(--ink)}
-.level-card:disabled{color:#979797;border-color:#aaa;background:#f4f4f4;box-shadow:0 4px 0 #d0d0d0;cursor:not-allowed}
-.card-art{display:block;flex:none;width:100%;height:clamp(46px,9.6cqw,110px);color:currentColor;overflow:visible}
-.level-no{font-size:clamp(11px,1.18cqw,15px);font-weight:800;letter-spacing:.12em;line-height:1.2}
-.level-name,.level-coming{font-size:clamp(19px,2.25cqw,30px);font-weight:900;letter-spacing:-.8px;line-height:1.15;white-space:nowrap}
-.level-status{display:inline-flex;align-items:center;justify-content:center;min-height:clamp(22px,2.1cqw,29px);margin-top:clamp(1px,.4cqw,5px);padding:0 clamp(8px,1.2cqw,15px);border:2px solid currentColor;border-radius:999px;background:var(--paper);font-size:clamp(11px,1.2cqw,15px);font-weight:800;line-height:1;white-space:nowrap}
-.level-card[data-state="passed"] .level-status{background:var(--ink);color:var(--paper)}
-.level-check{display:none;position:absolute;top:clamp(7px,1.1cqw,14px);right:clamp(7px,1.1cqw,14px);width:clamp(25px,2.25cqw,32px);height:clamp(25px,2.25cqw,32px);color:var(--ink)}
-.level-card[data-state="passed"] .level-check{display:block}
-.select-back{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:clamp(32px,3.2cqw,42px);margin-top:clamp(8px,1.45cqw,17px);padding:0 clamp(14px,2.1cqw,24px);border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:clamp(12px,1.3cqw,16px);font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 2px 0 var(--ink);transition:background .12s,color .12s,outline .12s}
+
+/* —— 选关：5列×3行，每格只放数字；状态靠填充与边框 —— */
+.select-view{--cell-size:clamp(52px,7.5cqw,82px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(6px,1.2cqw,18px) clamp(14px,3cqw,40px) clamp(6px,.8cqw,12px)}
+.select-head{flex:none;text-align:center;display:flex;flex-direction:column;align-items:center}
+.select-kicker{display:block;color:#555;font:900 clamp(9px,.92cqw,13px)/1.1 ui-monospace,Consolas,monospace;letter-spacing:.24em}
+.select-title{margin:clamp(0px,.3cqw,4px) 0 0;font-size:clamp(23px,3.05cqw,40px);font-weight:900;letter-spacing:-1.5px;line-height:1.12;transform:skew(-7deg)}
+.select-progress{margin:clamp(1px,.45cqw,6px) 0 0;font-size:clamp(11px,1.1cqw,14px);font-weight:800;line-height:1.2;color:#333;letter-spacing:.03em;white-space:nowrap}
+.level-grid{display:grid;grid-template-columns:repeat(5,var(--cell-size));grid-template-rows:repeat(3,var(--cell-size));gap:clamp(12px,1cqw,14px);margin-top:clamp(5px,1.05cqw,13px);flex:none}
+.level-cell{appearance:none;display:flex;align-items:center;justify-content:center;width:var(--cell-size);height:var(--cell-size);margin:0;padding:0;border:5px solid var(--ink);border-radius:15%;background:var(--paper);color:var(--ink);font:900 clamp(24px,2.85cqw,38px)/1 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .12s;box-shadow:none}
+.level-cell[data-state="passed"],.level-cell[data-state="reward-claimed"]{background:var(--ink);color:#fff;border:4px solid var(--ink)}
+.level-cell[data-state="available"]{background:var(--paper);color:var(--ink);border:5px solid var(--ink)}
+.level-cell[data-state="locked"],.level-cell[data-state="reward-locked"]{background:#e9e9e9;color:#8f8f8f;border:2px solid #b9b9b9;cursor:not-allowed}
+.level-cell[data-state="coming-soon"]{background:var(--paper);color:#c5c5c5;border:2px dashed #c7c7c7;cursor:not-allowed}
+.level-cell:not([aria-disabled="true"]):hover{transform:translateY(-2px)}
+.level-cell:active:not([aria-disabled="true"]){transform:translateY(1px)}
+.level-cell:focus{outline:3px solid var(--ink);outline-offset:4px}
+.level-cell:focus:not(:focus-visible){outline-color:var(--ink)}
+.level-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(7px,1.25cqw,18px);margin-top:clamp(4px,.8cqw,10px);font-size:clamp(10px,1.05cqw,14px);font-weight:700;line-height:1.25;color:#333;white-space:nowrap}
+.legend-item{display:inline-flex;align-items:center;gap:5px}
+.legend-swatch{display:inline-block;flex:none;width:clamp(10px,1.1cqw,15px);height:clamp(10px,1.1cqw,15px);border-radius:3px}
+.legend-swatch.passed{background:var(--ink);border:1px solid var(--ink)}
+.legend-swatch.available{background:#fff;border:2px solid var(--ink)}
+.legend-swatch.locked{background:#e9e9e9;border:1px solid #b9b9b9}
+.legend-swatch.coming{background:#fff;border:1.5px dashed #c7c7c7}
+.grid-info{min-height:1.35em;margin:clamp(2px,.6cqw,8px) 0 0;font-size:clamp(13px,1.45cqw,19px);font-weight:800;line-height:1.35;text-align:center;letter-spacing:.01em;white-space:nowrap}
+.select-back{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:clamp(30px,3.2cqw,42px);margin-top:clamp(4px,.8cqw,12px);padding:0 clamp(14px,2.1cqw,24px);border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:clamp(12px,1.3cqw,16px);font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 2px 0 var(--ink);transition:background .12s,color .12s,outline .12s}
 .select-back svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .select-back:hover,.select-back:focus-visible{background:var(--ink);color:var(--paper);outline:3px solid var(--ink);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){
-  .home-hero .hero-eyes,.home-hero .hero-leg,.home-hero .hero-arm-front{animation:none!important}
-  .start-button,.level-card,.select-back,.tool{transition:none!important}
-}
+
+/* —— 皮肤页：上方大预览、下方两个缩略图 —— */
+.skin-view{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(6px,1.2cqw,16px) clamp(14px,3cqw,36px) clamp(6px,.8cqw,12px)}
+.skin-head{flex:none;text-align:center;display:flex;flex-direction:column;align-items:center}
+.skin-preview{display:flex;flex-direction:column;align-items:center;margin-top:clamp(1px,.3cqw,5px);flex:none}
+.skin-preview-label{display:flex;align-items:center;justify-content:center;gap:8px;height:clamp(24px,2.65cqw,36px)}
+.skin-preview-name{font-size:clamp(19px,2.45cqw,32px);font-weight:900;letter-spacing:-.5px;line-height:1;white-space:nowrap}
+.skin-preview-state{font-size:clamp(9px,.95cqw,13px);font-weight:800;line-height:1;border:1.5px solid #777;border-radius:999px;padding:3px 8px;color:#555;background:#fff;white-space:nowrap}
+#skin-preview-canvas{display:block;width:clamp(230px,31.5cqw,430px);height:auto;aspect-ratio:2/1}
+.skin-options{display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,2.2cqw,28px);margin-top:clamp(0px,.2cqw,3px);flex:none}
+.skin-option{appearance:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:clamp(92px,11.5cqw,150px);padding:clamp(2px,.35cqw,5px) clamp(5px,.8cqw,10px);border:2px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font-family:inherit;line-height:1.1;cursor:pointer;transition:background .12s,border-color .12s,box-shadow .12s}
+.skin-option:hover{background:#f5f5f5}
+.skin-option[aria-pressed="true"]{border-color:var(--ink);background:#fff;box-shadow:0 2px 0 var(--ink)}
+.skin-option:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skin-thumb{display:block;width:clamp(84px,9.3cqw,124px);height:auto;aspect-ratio:4/3}
+.skin-option-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;min-height:clamp(15px,1.45cqw,19px)}
+.skin-option-name{font-size:clamp(14px,1.45cqw,19px);font-weight:900;line-height:1.1;white-space:nowrap}
+.skin-option.is-locked .skin-option-name{color:#8b8b8b}
+.skin-used,.skin-unowned{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:2px 6px;font-size:clamp(9px,.95cqw,12px);font-weight:800;line-height:1;white-space:nowrap}
+.skin-used{background:var(--ink);color:#fff}
+.skin-unowned{border:1.5px solid #999;color:#777;background:#fff}
+.skin-hint{min-height:1.45em;margin:2px 0 0;font-size:clamp(12px,1.2cqw,16px);font-weight:700;line-height:1.45;text-align:center;color:#3c3c3c;white-space:nowrap}
+.skin-actions{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.4cqw,16px);margin-top:clamp(2px,.5cqw,7px)}
+.skin-primary{display:inline-flex;align-items:center;justify-content:center;min-width:clamp(88px,8cqw,124px);min-height:clamp(32px,3.4cqw,44px);padding:0 clamp(16px,2cqw,28px);border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font-family:inherit;font-size:clamp(13px,1.3cqw,16px);font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 2px 0 #4b4b4b;transition:background .12s,transform .1s}
+.skin-primary:not(:disabled):hover{background:#343434;transform:translateY(-1px)}
+.skin-primary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skin-primary:disabled{cursor:not-allowed;background:#d9d9d9;color:#6f6f6f;border-color:#aaa;box-shadow:none}
+.skin-actions .select-back{margin-top:0}
+
+/* —— 奖励：首次通关的2.4秒动画 / 结果页 —— */
+.reward-view{display:block}
+#reward-canvas{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none}
+.reward-copyblock{position:absolute;left:50%;top:9.5%;z-index:2;width:92%;transform:translateX(-50%);text-align:center;pointer-events:none}
+.reward-kicker{display:block;font-size:clamp(14px,1.5cqw,20px);font-weight:900;letter-spacing:.18em;line-height:1.2}
+.reward-title{margin:clamp(2px,.45cqw,7px) 0 0;font-size:clamp(58px,8.1cqw,108px);font-weight:900;letter-spacing:-3px;line-height:1;transform:skew(-7deg)}
+.reward-actions{position:absolute;left:50%;bottom:clamp(12px,4.6cqw,36px);z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(7px,1cqw,14px);width:94%;transform:translateX(-50%)}
+.reward-button{display:inline-flex;align-items:center;justify-content:center;min-height:clamp(34px,3.4cqw,46px);padding:0 clamp(12px,1.8cqw,24px);border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:clamp(12px,1.3cqw,16px);font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 2px 0 var(--ink);transition:background .12s,color .12s,transform .1s}
+.reward-button:hover,.reward-button:focus-visible{background:var(--ink);color:#fff;outline:3px solid var(--ink);outline-offset:3px}
+.reward-primary{background:var(--ink);color:#fff}
+.reward-primary:hover,.reward-primary:focus-visible{background:#343434}
+.reward-skip{position:absolute;right:clamp(16px,2.2cqw,30px);top:clamp(12px,1.7cqw,22px);z-index:4;display:inline-flex;align-items:center;justify-content:center;min-height:clamp(30px,3cqw,40px);padding:0 clamp(14px,1.8cqw,22px);border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:clamp(11px,1.1cqw,14px);font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.reward-skip:hover,.reward-skip:focus-visible{background:var(--ink);color:#fff;outline:3px solid var(--ink);outline-offset:3px}
+
 @media(max-width:860px){
-  .level-grid{max-width:97%;gap:9px}
-  .level-card{padding:8px 6px;border-width:2px}
-  .select-view{padding-left:16px;padding-right:16px}
+  .start-hint{display:none}
+  .select-view{padding-top:4px;padding-bottom:4px;--cell-size:clamp(48px,7.2cqw,58px)}
+  .select-view .select-kicker{font-size:8px}
+  .select-view .select-title{font-size:22px}
+  .select-view .select-progress{font-size:10px;margin-top:1px}
+  .select-view .level-grid{gap:7px;margin-top:5px}
+  .select-view .level-legend{gap:8px;margin-top:4px;font-size:9.5px}
+  .select-view .legend-swatch{width:10px;height:10px}
+  .select-view .grid-info{font-size:12.5px;margin-top:3px}
+  .select-view .select-back{min-height:28px;font-size:12px;padding:0 14px;margin-top:4px}
+  .skin-view{padding-top:5px;padding-bottom:5px}
+  .skin-view .select-title{font-size:22px}
+  .skin-view .skin-preview-label{height:21px}
+  .skin-view .skin-preview-name{font-size:18px}
+  .skin-view .skin-preview-state{font-size:9.5px;padding:2px 7px}
+  .skin-view #skin-preview-canvas{width:clamp(200px,28cqw,260px)}
+  .skin-view .skin-thumb{width:clamp(62px,8cqw,78px)}
+  .skin-view .skin-option{min-width:clamp(84px,11cqw,106px);padding:2px 4px}
+  .skin-view .skin-options{gap:10px}
+  .skin-view .skin-hint{font-size:11.5px}
+  .skin-view .skin-primary{min-height:30px;font-size:12px}
+  .skin-view .skin-actions .select-back{min-height:30px;font-size:12px}
+  .reward-actions{bottom:clamp(4px,1.2cqw,10px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .start-button,.home-skin-button,.level-cell,.select-back,.skin-option,.skin-primary,.reward-button,.reward-skip,.tool{transition:none!important}
 }
 </style>
 </head>
@@ -167,7 +235,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     <section class="progress-panel" aria-label="行进进度">
       <span class="progress-name">行进进度</span>
       <span id="progress-value">0%</span>
-      <div id="progress-track" role="progressbar" aria-label="第一关行进进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-bar"></div></div>
+      <div id="progress-track" role="progressbar" aria-label="新手教程1行进进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-bar"></div></div>
       <svg class="progress-flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/></svg>
     </section>
     <nav class="actions" aria-label="游戏操作">
@@ -191,7 +259,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
   </header>
 
   <section id="stage" aria-label="游戏画面">
-    <canvas id="game" width="2400" height="1080" tabindex="0" aria-label="第一关，跨过断崖。用方向键移动、跳跃和快落，到达右侧黑白格终点旗。">当前浏览器不支持 Canvas，请使用支持 Canvas 2D 的现代浏览器打开。</canvas>
+    <canvas id="game" width="2400" height="1080" tabindex="0" aria-label="新手教程1。用方向键移动、跳跃和快落，到达右侧黑白格终点旗。">当前浏览器不支持 Canvas，请使用支持 Canvas 2D 的现代浏览器打开。</canvas>
     <p id="coin-status" class="sr-only" aria-live="polite" hidden></p>
     <section id="home-view" class="menu-screen" aria-labelledby="home-heading">
       <h2 id="home-heading" class="sr-only">向右走！</h2>
@@ -249,21 +317,6 @@ body:not([data-screen="play"]) .play-only{display:none!important}
           <path d="M-61-133H13L48-110L13-87H-61Z" fill="#fff" stroke-width="3.8"/>
           <path d="M-36-110H5M-7-123L7-110L-7-97" fill="none" stroke-width="4.6"/>
         </g>
-        <g class="home-hero" transform="translate(455 448)">
-          <g fill="none" stroke="#101010" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-            <g transform="translate(-10 -23)"><g class="hero-leg hero-leg-a"><path d="M0 0L-6 15L-16 19"/></g></g>
-            <g transform="translate(10 -23)"><g class="hero-leg hero-leg-b"><path d="M0 0L6 15L16 19"/></g></g>
-          </g>
-          <path d="M-30-58Q-46-61-48-43" fill="none" stroke="#101010" stroke-width="6" stroke-linecap="round"/>
-          <g transform="translate(29 -58)"><g class="hero-arm-front"><path d="M0 0Q17 2 20 17" fill="none" stroke="#101010" stroke-width="6" stroke-linecap="round"/></g></g>
-          <circle cx="0" cy="-67" r="32" fill="#fff" stroke="#101010" stroke-width="4.3"/>
-          <g class="hero-eyes" fill="#101010"><ellipse cx="-11" cy="-73" rx="3.6" ry="5.2"/><ellipse cx="11" cy="-73" rx="3.6" ry="5.2"/></g>
-          <circle cx="-21" cy="-61" r="2.5" fill="#101010"/><circle cx="21" cy="-61" r="2.5" fill="#101010"/>
-          <path d="M-15-59Q0-41 15-59" fill="none" stroke="#101010" stroke-width="4.8" stroke-linecap="round"/>
-          <g fill="none" stroke="#101010" stroke-width="3.2" stroke-linecap="round" opacity=".7">
-            <path d="M-67-73h-27M-64-58h-35M-66-43h-20"/>
-          </g>
-        </g>
         <g transform="translate(890 448)" stroke="#101010" stroke-linejoin="round" stroke-linecap="round">
           <path d="M0 0V-180" fill="none" stroke-width="5.4"/>
           <path d="M2-173H93V-117H2Z" fill="url(#home-check)" stroke-width="3.8"/>
@@ -271,7 +324,9 @@ body:not([data-screen="play"]) .play-only{display:none!important}
           <path d="M-15 0H18" fill="none" stroke-width="4.8"/>
         </g>
       </svg>
+      <canvas id="home-skin-canvas" class="home-skin-overlay" width="2400" height="1080" aria-hidden="true"></canvas>
       <button id="start-button" class="start-button" type="button">开始</button>
+      <button id="skin-button" class="home-skin-button" type="button">皮肤</button>
       <p class="start-hint">点击“开始”或按 <kbd>Enter</kbd></p>
     </section>
 
@@ -279,47 +334,61 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       <div class="select-head">
         <span class="select-kicker" aria-hidden="true">SELECT LEVEL</span>
         <h2 class="select-title" id="select-heading">选择关卡</h2>
+        <p class="select-progress" id="select-progress">已通过 0 / 2</p>
       </div>
-      <div class="level-grid">
-        <button id="level-card-0" class="level-card" type="button" data-level="0" data-state="available">
-          <svg class="card-art" viewBox="0 0 220 108" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 95H82V66L68 62L54 52L39 62L24 59L10 66Z" fill="#fff"/>
-            <path d="M140 95H210V59L193 49L176 56L159 50L140 58Z" fill="#fff"/>
-            <path d="M174 51V10H210L199 22L210 34H174"/>
-            <path d="M82 95q15-5 25-1M119 93q12-4 21-1"/>
-          </svg>
-          <span class="level-no">第一关</span>
-          <span class="level-name">跨过断崖</span>
-          <span class="level-status" id="level-status-0">可挑战</span>
-          <svg class="level-check" id="level-check-0" viewBox="0 0 32 32" aria-hidden="true" hidden><circle cx="16" cy="16" r="15" fill="#101010"/><path d="m8.5 16.4 5 5.2L23.8 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button id="level-card-1" class="level-card" type="button" data-level="1" data-state="locked" disabled tabindex="-1">
-          <svg class="card-art" viewBox="0 0 220 108" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="110" cy="54" r="34" fill="#fff"/>
-            <circle cx="110" cy="54" r="23"/>
-            <path d="M99 43V65M110 42V66M121 43V65"/>
-            <path d="M59 41l9 4M158 65l8 5M67 81h9"/>
-          </svg>
-          <span class="level-no">第二关</span>
-          <span class="level-name">收集金币</span>
-          <span class="level-status" id="level-status-1">锁定</span>
-          <svg class="level-check" id="level-check-1" viewBox="0 0 32 32" aria-hidden="true" hidden><circle cx="16" cy="16" r="15" fill="#101010"/><path d="m8.5 16.4 5 5.2L23.8 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button id="level-card-2" class="level-card" type="button" data-state="coming-soon" aria-label="第三关：敬请期待" disabled tabindex="-1">
-          <svg class="card-art" viewBox="0 0 220 108" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="70" y="48" width="80" height="49" rx="11" fill="#fff"/>
-            <path d="M85 48V34a25 25 0 0 1 50 0v14"/>
-            <circle cx="110" cy="68" r="6.5"/>
-            <path d="M110 74V84M53 52l8 6M168 53l-9 6"/>
-          </svg>
-          <span class="level-no">第三关</span>
-          <span class="level-coming">敬请期待</span>
-        </button>
+      <div id="level-grid" class="level-grid" aria-label="关卡与奖励选择"></div>
+      <div class="level-legend" aria-label="状态图例">
+        <span class="legend-item"><span class="legend-swatch passed" aria-hidden="true"></span>已通过</span>
+        <span class="legend-item"><span class="legend-swatch available" aria-hidden="true"></span>未通过</span>
+        <span class="legend-item"><span class="legend-swatch locked" aria-hidden="true"></span>未解锁</span>
+        <span class="legend-item"><span class="legend-swatch coming" aria-hidden="true"></span>敬请期待</span>
       </div>
+      <p id="grid-info" class="grid-info" aria-live="polite">新手教程1 · 未通过</p>
       <button id="select-home" class="select-back" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg>
         <span>返回首页</span>
       </button>
+    </section>
+
+    <section id="skin-view" class="menu-screen skin-view" aria-labelledby="skin-heading" hidden>
+      <div class="skin-head">
+        <span class="select-kicker" aria-hidden="true">SKINS</span>
+        <h2 class="select-title" id="skin-heading">皮肤</h2>
+      </div>
+      <div class="skin-preview">
+        <div class="skin-preview-label"><span id="skin-preview-name" class="skin-preview-name">默认</span><span id="skin-preview-state" class="skin-preview-state">当前预览</span></div>
+        <canvas id="skin-preview-canvas" width="640" height="320" aria-hidden="true"></canvas>
+      </div>
+      <div class="skin-options" aria-label="可选皮肤">
+        <button id="skin-option-default" class="skin-option" type="button" data-skin="default" aria-pressed="true">
+          <canvas id="skin-thumb-default" class="skin-thumb" width="240" height="180" aria-hidden="true"></canvas>
+          <span class="skin-option-line"><span class="skin-option-name">默认</span><span id="skin-used-default" class="skin-used">使用中</span></span>
+        </button>
+        <button id="skin-option-sunward" class="skin-option is-locked" type="button" data-skin="sunward" aria-pressed="false">
+          <canvas id="skin-thumb-sunward" class="skin-thumb" width="240" height="180" aria-hidden="true"></canvas>
+          <span class="skin-option-line"><span class="skin-option-name">向阳</span><span id="skin-used-sunward" class="skin-used" hidden>使用中</span><span id="skin-unowned-sunward" class="skin-unowned">未获得</span></span>
+        </button>
+      </div>
+      <p id="skin-hint" class="skin-hint"></p>
+      <div class="skin-actions">
+        <button id="skin-equip" class="skin-primary" type="button" disabled>已穿戴</button>
+        <button id="skin-home" class="select-back" type="button">返回首页</button>
+      </div>
+    </section>
+
+    <section id="reward-view" class="menu-screen reward-view" aria-labelledby="reward-title" tabindex="-1" hidden>
+      <canvas id="reward-canvas" width="2400" height="1080" aria-hidden="true"></canvas>
+      <div class="reward-copyblock" aria-live="polite">
+        <span id="reward-kicker" class="reward-kicker" hidden>获得新皮肤</span>
+        <h2 id="reward-title" class="reward-title" hidden>向阳</h2>
+      </div>
+      <button id="reward-skip" class="reward-skip" type="button" hidden>跳过</button>
+      <div id="reward-actions" class="reward-actions" hidden>
+        <button id="reward-wear" class="reward-button reward-primary" type="button">立即穿戴</button>
+        <button id="reward-view-skin" class="reward-button" type="button">查看皮肤</button>
+        <button id="reward-back" class="reward-button" type="button">返回选关</button>
+        <button id="reward-replay" class="reward-button" type="button" hidden>重播动画</button>
+      </div>
     </section>
 
     <div id="veil" class="veil" role="dialog" aria-modal="true" aria-labelledby="veil-title" aria-describedby="veil-copy" hidden>
@@ -363,11 +432,24 @@ body:not([data-screen="play"]) .play-only{display:none!important}
    * 读取后一律归一成当前版本，再把兼容结果写回当前 key。
    * ==================================================================== */
   const SAVE_KEY = 'xiangyouzou.save';
-  const SAVE_VERSION = 2;
+  const SAVE_VERSION = 3;
   const LEGACY_SAVE_KEYS = ['xiangyouzou-save', 'xiangyouzou.save.v1'];
+  const SKIN_IDS = deepFreeze(['default', 'sunward']);
 
   function defaultSave() {
-    return { version: SAVE_VERSION, passed: [false, false], unlocked: [true, false], sound: false };
+    return {
+      version: SAVE_VERSION,
+      passed: [false, false],
+      unlocked: [true, false],
+      sound: false,
+      ownedSkins: ['default'],
+      equippedSkin: 'default',
+      rewardShown: false
+    };
+  }
+
+  function boolFlag(value) {
+    return value === true || value === 1 || value === '1' || value === 'true' || value === 'on';
   }
 
   function flagSetFrom(value) {
@@ -403,6 +485,19 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     return out;
   }
 
+  // V1.3：拥有皮肤只认当前两个皮肤 ID；坏数据一律缩回“默认”。
+  function ownedSkinsFrom(value) {
+    let ownsSunward = false;
+    if (Array.isArray(value)) {
+      for (const item of value) if (item === 'sunward') ownsSunward = true;
+    } else if (value && typeof value === 'object') {
+      ownsSunward = boolFlag(value.sunward === undefined ? false : value.sunward);
+    } else if (typeof value === 'string') {
+      ownsSunward = value.split(/[\s,]+/).includes('sunward');
+    }
+    return ownsSunward ? ['default', 'sunward'] : ['default'];
+  }
+
   function normalizeSave(raw) {
     const out = defaultSave();
     if (!raw || typeof raw !== 'object') return out;
@@ -427,7 +522,24 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       : raw.audioEnabled !== undefined ? raw.audioEnabled : raw.audio;
     out.passed = flags;
     out.unlocked = unlocked;
-    out.sound = soundRaw === true || soundRaw === 1 || soundRaw === '1' || soundRaw === 'true' || soundRaw === 'on';
+    out.sound = boolFlag(soundRaw);
+
+    let ownedRaw = raw.ownedSkins;
+    let equippedRaw = raw.equippedSkin;
+    if (raw.skins && typeof raw.skins === 'object') {
+      if (ownedRaw === undefined) ownedRaw = raw.skins.owned;
+      if (equippedRaw === undefined) equippedRaw = raw.skins.equipped;
+    }
+    const owned = ownedSkinsFrom(ownedRaw);
+    // V1.2 旧档已通过新手教程2：首次升级自动补发“向阳”。仅解锁第2格不算通过。
+    if (flags[1] && !owned.includes('sunward')) owned.push('sunward');
+    let equipped = typeof equippedRaw === 'string' ? equippedRaw : 'default';
+    if (!SKIN_IDS.includes(equipped) || !owned.includes(equipped)) equipped = 'default';
+    const shownRaw = raw.rewardShown !== undefined ? raw.rewardShown
+      : raw.rewardSeen !== undefined ? raw.rewardSeen : raw.rewardDisplayed;
+    out.ownedSkins = owned;
+    out.equippedSkin = equipped;
+    out.rewardShown = boolFlag(shownRaw) && owned.includes('sunward');
     return out;
   }
 
@@ -449,7 +561,15 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       try { storage.setItem(SAVE_KEY, JSON.stringify(state)); available = true; } catch (_) { available = false; }
     }
     function get() {
-      return { version: state.version, passed: state.passed.slice(), unlocked: state.unlocked.slice(), sound: state.sound };
+      return {
+        version: state.version,
+        passed: state.passed.slice(),
+        unlocked: state.unlocked.slice(),
+        sound: state.sound,
+        ownedSkins: state.ownedSkins.slice(),
+        equippedSkin: state.equippedSkin,
+        rewardShown: state.rewardShown
+      };
     }
     return {
       get,
@@ -514,12 +634,21 @@ body:not([data-screen="play"]) .play-only{display:none!important}
         bobRate: 2.4,             // 所有金币共用的悬浮角速度
         pickupFadeTime: 0.24,     // 拾取后的统一淡出动画时长
         flagNoticeTime: 1.10      // 旗旁计数提示的短暂显示时长
+      },
+      reward: {
+        introDuration: 2.4,       // 首次奖励动画总时长（秒）
+        afterWinDelay: 0.65       // 首次通关后短暂停留再自动进入奖励页（秒）
       }
     };
     value.jump.speed = Math.sqrt(2 * value.jump.gravity * value.jump.height);
     value.coins.diameter = value.coins.radius * 2;
     return deepFreeze(value);
   })();
+
+  const SKINS = deepFreeze([
+    { id: 'default', name: '默认' },
+    { id: 'sunward', name: '向阳' }
+  ]);
 
   const SOLID_EPS = 1e-7;
 
@@ -546,7 +675,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     {
       id: 'first-gap',
       order: 1,
-      name: '第一关 · 跨过断崖',
+      name: '新手教程1',
       width: 3040,
       spawn: { x: 132, y: 432 },
       goal: { x: 2780, y: 432 },
@@ -557,20 +686,20 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       },
       coins: [],
       coinGoal: null,
-      title: { kicker: 'LEVEL  01', heading: '跨过断崖', subtitle: '', x: 590, y: 106 },
+      title: { kicker: 'TUTORIAL 01', heading: '新手教程1', subtitle: '', x: 590, y: 106 },
       decor: {
         bushes: [[-28, 1.05], [530, 0.72], [925, 0.72], [1360, 0.74], [2325, 0.9], [2910, 0.82]],
         grass: [58, 195, 330, 365, 515, 554, 694, 718, 930, 1000, 1100, 1142, 1320, 1370, 1470, 1560, 1595, 2350, 2422, 2500, 2612, 2890, 2970, 3014],
         flowers: [74, 346, 670, 1006, 1338, 1478, 2340, 2548, 2645, 2918, 3000],
         signs: [276, 1500]
       },
-      ariaLabel: '第一关，跨过断崖。用方向键移动、跳跃和快落，到达右侧黑白格终点旗。',
+      ariaLabel: '新手教程1。用方向键移动、跳跃和快落，到达右侧黑白格终点旗。',
       rule: { id: 'reach-flag', isComplete: isFirstLevelComplete }
     },
     {
       id: 'coin-gather',
       order: 2,
-      name: '第二关 · 收集金币',
+      name: '新手教程2',
       width: 5240,
       spawn: { x: 132, y: 432 },
       goal: { x: 4980, y: 432 },
@@ -591,14 +720,14 @@ body:not([data-screen="play"]) .play-only{display:none!important}
         [26, 4570, 330, 1]
       ],
       coinGoal: { target: 24 },
-      title: { kicker: 'LEVEL  02', heading: '收集金币', subtitle: '收集 24 枚金币，到达终点', x: 590, y: 106 },
+      title: { kicker: 'TUTORIAL 02', heading: '新手教程2', subtitle: '收集 24 枚金币，到达终点', x: 590, y: 106 },
       decor: {
         bushes: [[-28, 1.0], [600, 0.68], [1280, 0.72], [1840, 0.76], [2490, 0.8], [3670, 0.78], [4020, 0.82], [5110, 0.72]],
         grass: [58, 126, 430, 572, 628, 674, 820, 890, 935, 1000, 1100, 1155, 1220, 1290, 1460, 1520, 1660, 1700, 1840, 1920, 1995, 2300, 2470, 2570, 2640, 2810, 2870, 2940, 3000, 3050, 3330, 3480, 3620, 3880, 3940, 3990, 4060, 4120, 4230, 4300, 4380, 4750, 4830, 4890, 5060, 5090, 5160, 5210],
         flowers: [74, 346, 650, 1020, 1240, 1460, 1780, 2820, 2980, 3880, 3970, 4200, 4300, 4780, 4880, 5050, 5140, 5220],
         signs: [382, 2450, 4320]
       },
-      ariaLabel: '第二关，收集金币。用方向键移动、跳跃和快落，到达右侧终点旗。',
+      ariaLabel: '新手教程2。用方向键移动、跳跃和快落，到达右侧终点旗。',
       rule: {
         id: 'collect-and-reach',
         isComplete: isSecondLevelComplete,
@@ -1011,12 +1140,18 @@ body:not([data-screen="play"]) .play-only{display:none!important}
   function createAudio(initialEnabled) {
     let enabled = initialEnabled === true;
     let context = null;
+    let master = null;
     const AC = root.AudioContext || root.webkitAudioContext;
 
     function ensureContext() {
       if (context) return context;
       if (!AC) return null;
-      try { context = new AC(); } catch (_) { context = null; }
+      try {
+        context = new AC();
+        master = context.createGain();
+        master.gain.value = enabled ? 1 : 0;
+        master.connect(context.destination);
+      } catch (_) { context = null; master = null; }
       return context;
     }
 
@@ -1032,7 +1167,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       gain.gain.setValueAtTime(0.055, start);
       gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
       osc.connect(gain);
-      gain.connect(context.destination);
+      gain.connect(master || context.destination);
       osc.start(start);
       osc.stop(start + dur + 0.02);
     }
@@ -1048,9 +1183,11 @@ body:not([data-screen="play"]) .play-only{display:none!important}
           } catch (_) {}
         }
         enabled = true;
+        if (master && master.gain) master.gain.value = 1;
         tone(520, 760, 0.10, 0);
       } else {
         enabled = false;
+        if (master && master.gain) master.gain.value = 0;
       }
       return { enabled, supported: true };
     }
@@ -1081,7 +1218,142 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       }
     }
 
-    return { toggle, handle, unlock, isEnabled: () => enabled, isSupported: () => !!AC };
+    function playReward() {
+      if (!enabled) return false;
+      const ctx = ensureContext();
+      if (!ctx) return false;
+      if (ctx.state === 'suspended') {
+        try {
+          const pending = ctx.resume();
+          if (pending && typeof pending.catch === 'function') pending.catch(() => {});
+        } catch (_) {}
+      }
+      [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((note, i) => tone(note, note, 0.16, i * 0.075));
+      return true;
+    }
+
+    return { toggle, handle, unlock, playReward, isEnabled: () => enabled, isSupported: () => !!AC };
+  }
+
+  /* ======================================================================
+   * 05.5 · 皮肤角色绘制（首页 / 皮肤预览 / 奖励 / 关卡共用同一函数）
+   * 光芒只由这里画出来，不进入 createSimulation、碰撞体或金币判定。
+   * ==================================================================== */
+  function drawSkinCharacter(ctx, skinId, pose, options) {
+    const p = pose || {};
+    const o = options || {};
+    const x = p.x || 0;
+    const y = p.y || 0;
+    const facing = p.facing === -1 ? -1 : 1;
+    const scale = p.scale === undefined ? 1 : p.scale;
+    const grounded = p.grounded !== false;
+    const vx = p.vx || 0;
+    const moving = grounded && Math.abs(vx) > 1;
+    const walk = moving ? Math.sin(p.step || 0) : 0;
+    const time = p.time || 0;
+    const squish = p.squish || 0;
+    const sunward = skinId === 'sunward';
+    const ink = sunward && o.silhouette ? '#c9c9c9' : '#101010';
+    const paper = sunward && o.silhouette ? '#c9c9c9' : '#ffffff';
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.translate(x, y);
+    ctx.scale(facing * scale, scale);
+
+    function paint(d, fill, width, color) {
+      const shape = new Path2D(d);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(shape); }
+      if (width) { ctx.lineWidth = width; ctx.strokeStyle = color || ink; ctx.stroke(shape); }
+    }
+    function dab(dx, dy, r, color) {
+      ctx.fillStyle = color || ink;
+      ctx.beginPath(); ctx.arc(dx, dy, r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    if (!sunward) {
+      // 默认皮肤：保留 V1.2 关内小人的原绘制轮廓与表情。
+      const leg = grounded ? walk * 10 : 6;
+      for (const side of [-1, 1]) {
+        const fx = side * (8 + leg);
+        const fy = grounded ? -3 - Math.max(0, -side * walk * 6) : -6 + side * 4;
+        paint('M' + (side * 7) + ' -15 L' + fx + ' ' + fy + 'h6', '', 6);
+      }
+      ctx.translate(0, -27 - (moving ? Math.abs(walk) * 2 : Math.sin(time * 3) * 0.65));
+      ctx.scale(1 + squish * 0.7, 1 - squish);
+      if (moving) ctx.rotate(0.09);
+      paint('M-19 0Q-25 -1 -26 ' + (grounded ? 7 + walk * 4 : -10) + 'M19 0Q26 8 26 ' + (grounded ? 4 - walk * 5 : -11), '', 3.6);
+      dab(-26, grounded ? 7 + walk * 4 : -10, 3.5);
+      dab(26, grounded ? 4 - walk * 5 : -11, 3.5);
+      dab(0, 0, 22); dab(0, 0, 18.6, paper);
+      const cycle = cfg.animation.blinkCycle;
+      const blinking = o.forceBlink === true || (!o.forceBlink && time % cycle > cycle - cfg.animation.blinkTime);
+      if (blinking) paint('M-8 -4h4m10 0h4', '', 2.5);
+      else paint('M-6 -8v5M8 -8v5', '', 4.3);
+      paint('M-10 2Q1 6 12 2 Q9 14 1 14Q-8 14 -10 2Z', ink, 1.4);
+      paint('M-4 10Q0 7 6 10Q1 15 -4 10', paper, 0);
+    } else {
+      // “向阳”：白圆脸 + 8 束长短交替、圆润的三角光芒；脸不随奔跑倾斜。
+      const leg = grounded ? walk * 9 : 5;
+      for (const side of [-1, 1]) {
+        const fx = side * (7 + leg);
+        const fy = grounded ? -3 - Math.max(0, -side * walk * 5) : -6 + side * 3;
+        paint('M' + (side * 6) + ' -15 L' + fx + ' ' + fy + 'h5', '', 5.4);
+      }
+      const bob = moving ? Math.abs(walk) * 1.4 : (grounded ? Math.sin(time * 3) * 0.9 : 0);
+      ctx.translate(0, -30 - bob);
+      ctx.scale(1 + squish * 0.7, 1 - squish);
+
+      const raysProgress = o.raysProgress === undefined ? 1 : clamp(o.raysProgress, 0, 1);
+      const airBoost = grounded ? 1 : 1.29;
+      for (let i = 0; i < 8; i++) {
+        const seq = clamp(raysProgress * 1.62 - i * 0.075, 0, 1);
+        const reveal = 1 - Math.pow(1 - seq, 3);
+        const length = (i % 2 === 0 ? 14 : 9.2) * reveal * airBoost;
+        if (length < 0.3) continue;
+        const sway = moving ? Math.sin((p.step || 0) + i * 0.84) * 0.065 : Math.sin(time * 1.45 + i * 0.55) * 0.018;
+        const airSpread = grounded ? 0 : (i % 2 === 0 ? 0.055 : -0.055);
+        const angle = -Math.PI / 2 + i * Math.PI / 4 + sway + airSpread;
+        const half = 0.225;
+        const baseR = 21.3;
+        const tipR = baseR + length;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(angle - half) * baseR, Math.sin(angle - half) * baseR);
+        ctx.lineTo(Math.cos(angle) * tipR, Math.sin(angle) * tipR);
+        ctx.lineTo(Math.cos(angle + half) * baseR, Math.sin(angle + half) * baseR);
+        ctx.closePath();
+        ctx.fillStyle = ink; ctx.fill();
+        ctx.lineWidth = 3.4; ctx.strokeStyle = ink; ctx.stroke();
+      }
+
+      const armL = grounded ? 7 + walk * 4 : -10;
+      const armR = grounded ? 4 - walk * 5 : -11;
+      paint('M-18 0Q-25 -1 -26 ' + armL, '', 3.6);
+      paint('M18 0Q26 5 26 ' + armR, '', 3.6);
+      dab(-26, armL, 3.3);
+      dab(26, armR, 3.3);
+
+      ctx.beginPath(); ctx.arc(0, 0, 21.5, 0, Math.PI * 2);
+      ctx.fillStyle = paper; ctx.fill();
+      ctx.lineWidth = 4.2; ctx.strokeStyle = ink; ctx.stroke();
+
+      if (!o.silhouette) {
+        const cycle = cfg.animation.blinkCycle;
+        const blinking = o.forceBlink === true || (o.forceBlink !== false && time % cycle > cycle - cfg.animation.blinkTime);
+        if (blinking) paint('M-12 -2Q-8 1 -4 -2M4 -2Q8 1 12 -2', '', 3);
+        else {
+          ctx.fillStyle = ink;
+          ctx.beginPath(); ctx.ellipse(-8, -3.5, 3.2, 4.8, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(8, -3.5, 3.2, 4.8, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        dab(-16.7, 6.5, 1.7);
+        dab(16.7, 6.5, 1.7);
+        paint('M-14 2Q0 9 14 2Q11 19 0 19Q-11 19 -14 2Z', ink, 1.2);
+      }
+    }
+
+    ctx.restore();
   }
 
   function createRenderer(canvas, config, map) {
@@ -1323,33 +1595,6 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     }
 
     /* —— 06-c · 角色、粒子与逐帧合成 —— */
-    function hero(body, elapsed) {
-      const moving = body.grounded && Math.abs(body.vx) > 1;
-      const walk = moving ? Math.sin(body.step) : 0;
-      at(body.x, body.y, 1, () => {
-        c.scale(body.facing, 1);
-        const leg = body.grounded ? walk * 10 : 6;
-        for (const side of [-1, 1]) {
-          const fx = side * (8 + leg);
-          const fy = body.grounded ? -3 - Math.max(0, -side * walk * 6) : -6 + side * 4;
-          path('M' + (side * 7) + ' -15 L' + fx + ' ' + fy + 'h6', '', 6);
-        }
-        c.translate(0, -27 - (moving ? Math.abs(walk) * 2 : Math.sin(elapsed * 3) * 0.65));
-        c.scale(1 + body.squish * 0.7, 1 - body.squish);
-        if (moving) c.rotate(0.09);
-        path('M-19 0Q-25 -1 -26 ' + (body.grounded ? 7 + walk * 4 : -10) + 'M19 0Q26 8 26 ' + (body.grounded ? 4 - walk * 5 : -11), '', 3.6);
-        dot(-26, body.grounded ? 7 + walk * 4 : -10, 3.5);
-        dot(26, body.grounded ? 4 - walk * 5 : -11, 3.5);
-        dot(0, 0, 22); dot(0, 0, 18.6, PAPER);
-        const cycle = config.animation.blinkCycle;
-        const blinking = elapsed % cycle > cycle - config.animation.blinkTime;
-        if (blinking) path('M-8 -4h4m10 0h4', '', 2.5);
-        else path('M-6 -8v5M8 -8v5', '', 4.3);
-        path('M-10 2Q1 6 12 2 Q9 14 1 14Q-8 14 -10 2Z', INK, 1.4);
-        path('M-4 10Q0 7 6 10Q1 15 -4 10', PAPER, 0);
-      });
-    }
-
     function puff(x, y, n, now) {
       for (let i = 0; i < n; i++) {
         particles.push({ x, y, vx: (Math.random() - 0.5) * 190, vy: -Math.random() * 110, born: now, life: 0.16 + Math.random() * 0.16 });
@@ -1373,7 +1618,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       }
     }
 
-    function render(snapshot, now) {
+    function render(snapshot, now, skinId) {
       c.setTransform(SCALE, 0, 0, SCALE, 0, 0);
       c.lineJoin = c.lineCap = 'round';
       box(0, 0, W, H, PAPER);
@@ -1396,7 +1641,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       }
       for (const coin of snapshot.coins) drawCoin(coin, snapshot.elapsed);
       drawParticles(now);
-      hero(snapshot.player, snapshot.elapsed);
+      drawSkinCharacter(c, skinId || 'default', Object.assign({ x: snapshot.player.x, y: snapshot.player.y, time: snapshot.elapsed }, snapshot.player));
       if (snapshot.flagFeedback) drawFlagFeedback(snapshot.flagFeedback, map.goal.x, map.goal.y);
       c.restore();
 
@@ -1413,12 +1658,37 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     const canvas = $('game');
     const homeView = $('home-view');
     const selectView = $('select-view');
+    const skinView = $('skin-view');
+    const rewardView = $('reward-view');
     const startButton = $('start-button');
+    const skinButton = $('skin-button');
     const selectHomeButton = $('select-home');
     const selectLevelButton = $('select-level');
-    const levelCards = [$('level-card-0'), $('level-card-1')];
-    const levelStatuses = [$('level-status-0'), $('level-status-1')];
-    const levelChecks = [$('level-check-0'), $('level-check-1')];
+    const gridEl = $('level-grid');
+    const gridInfo = $('grid-info');
+    const selectProgress = $('select-progress');
+    const homeSkinCanvas = $('home-skin-canvas');
+    const skinPreviewCanvas = $('skin-preview-canvas');
+    const skinThumbDefault = $('skin-thumb-default');
+    const skinThumbSunward = $('skin-thumb-sunward');
+    const skinPreviewName = $('skin-preview-name');
+    const skinPreviewState = $('skin-preview-state');
+    const skinUsedDefault = $('skin-used-default');
+    const skinUsedSunward = $('skin-used-sunward');
+    const skinUnownedSunward = $('skin-unowned-sunward');
+    const skinHint = $('skin-hint');
+    const skinEquipButton = $('skin-equip');
+    const skinHomeButton = $('skin-home');
+    const skinOptionButtons = [$('skin-option-default'), $('skin-option-sunward')];
+    const rewardCanvas = $('reward-canvas');
+    const rewardKicker = $('reward-kicker');
+    const rewardTitle = $('reward-title');
+    const rewardActions = $('reward-actions');
+    const rewardSkipButton = $('reward-skip');
+    const rewardWearButton = $('reward-wear');
+    const rewardViewSkinButton = $('reward-view-skin');
+    const rewardBackButton = $('reward-back');
+    const rewardReplayButton = $('reward-replay');
     const veil = $('veil');
     const veilKicker = $('veil-kicker');
     const veilTitle = $('veil-title');
@@ -1443,6 +1713,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     let saveState = saveStore.get();
     const input = createInput();
     const audio = createAudio(saveState.sound);
+    const reducedMotionQuery = typeof root.matchMedia === 'function' ? root.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
     let currentScreen = 'home';
     let currentLevelIndex = -1;
@@ -1453,31 +1724,64 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     let overlayKey = '';
     let lastPercent = -1;
     let lastCoinStatusKey = null;
+    let cellElements = [];
+    let activeCellIndex = 0;
+    let hoverCellIndex = -1;
+    let skinPreviewId = saveState.equippedSkin;
+    let reward = null;
+    let pendingRewardAt = 0;
+    let lastRewardEndReason = '';
+    let lastRewardSound = '';
+
+    function prefersReducedMotion() {
+      return !!(reducedMotionQuery && reducedMotionQuery.matches);
+    }
+    function ownsSkin(id) { return saveState.ownedSkins.includes(id); }
+    function skinDefinition(id) { return SKINS.find(skin => skin.id === id) || SKINS[0]; }
+
     liveApp = {
       session: null, input, audio, levelIndex: -1, screen: 'home',
-      getSave: () => saveStore.get(), saveAvailable: () => saveStore.isAvailable()
+      getSave: () => saveStore.get(), saveAvailable: () => saveStore.isAvailable(),
+      getExtra: () => ({
+        activeCellIndex,
+        hoverCellIndex,
+        skinPreviewId,
+        pendingReward: pendingRewardAt > 0,
+        reducedMotion: prefersReducedMotion(),
+        lastRewardEndReason,
+        lastRewardSound,
+        reward: reward ? {
+          mode: reward.mode,
+          source: reward.source,
+          elapsedSeconds: Math.max(0, (performance.now() - reward.start) / 1000),
+          melodyPlayed: reward.melodyPlayed
+        } : null
+      })
     };
-
-    function focusCanvas() { canvas.focus({ preventScroll: true }); }
 
     function setScreen(screen) {
       currentScreen = screen;
       document.body.dataset.screen = screen;
       homeView.hidden = screen !== 'home';
       selectView.hidden = screen !== 'select';
+      skinView.hidden = screen !== 'skin';
+      rewardView.hidden = screen !== 'reward';
       canvas.tabIndex = screen === 'play' ? 0 : -1;
       if (screen === 'play') canvas.removeAttribute('aria-hidden');
       else canvas.setAttribute('aria-hidden', 'true');
       liveApp.screen = screen;
     }
 
-    // 离开关卡只丢弃当前临时运行态，不改写已存通关/解锁/音效偏好。
+    // 离开关卡只丢弃当前临时运行态，不改写已存通关/解锁/音效/皮肤。
     function clearSessionForMenu() {
       session = null;
       renderer = null;
       liveApp.session = null;
       liveApp.levelIndex = -1;
       currentLevelIndex = -1;
+      pendingRewardAt = 0;
+      reward = null;
+      skinPreviewId = saveState.equippedSkin;
       input.clear();
       accumulator = 0;
       last = performance.now();
@@ -1492,41 +1796,373 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       progressTrack.setAttribute('aria-valuenow', '0');
     }
 
-    function refreshSelectCards() {
-      for (let i = 0; i < levelCards.length; i++) {
-        const unlocked = saveState.unlocked[i] === true;
-        const passed = saveState.passed[i] === true;
-        const card = levelCards[i];
-        card.disabled = !unlocked;
-        card.tabIndex = unlocked ? 0 : -1;
-        card.dataset.state = !unlocked ? 'locked' : passed ? 'passed' : 'available';
-        card.setAttribute('aria-disabled', String(!unlocked));
-        levelStatuses[i].textContent = !unlocked ? '锁定' : passed ? '已通过，可重玩' : '可挑战';
-        if (passed) levelChecks[i].removeAttribute('hidden');
-        else levelChecks[i].setAttribute('hidden', '');
+    /* —— 15 格选关：视觉上只有数字，状态由填充/边框与外侧说明表达 —— */
+    function cellModel(i) {
+      if (i === 0) {
+        if (saveState.passed[0]) {
+          return { state: 'passed', kind: 'level', levelIndex: 0, disabled: false, description: '新手教程1 · 已通过', ariaLabel: '新手教程1，已通过，可再次挑战' };
+        }
+        if (saveState.unlocked[0]) {
+          return { state: 'available', kind: 'level', levelIndex: 0, disabled: false, description: '新手教程1 · 未通过', ariaLabel: '新手教程1，未通过，可挑战' };
+        }
+        return { state: 'locked', kind: 'none', disabled: true, description: '通过上一关解锁', ariaLabel: '第1格，尚未解锁，通过上一关解锁' };
       }
+      if (i === 1) {
+        if (saveState.passed[1]) {
+          return { state: 'passed', kind: 'level', levelIndex: 1, disabled: false, description: '新手教程2 · 已通过', ariaLabel: '新手教程2，已通过，可再次挑战' };
+        }
+        if (saveState.unlocked[1]) {
+          return { state: 'available', kind: 'level', levelIndex: 1, disabled: false, description: '新手教程2 · 未通过', ariaLabel: '新手教程2，未通过，可挑战' };
+        }
+        return { state: 'locked', kind: 'none', disabled: true, description: '通过上一关解锁', ariaLabel: '第2格，尚未解锁，通过上一关解锁' };
+      }
+      if (i === 2) {
+        if (ownsSkin('sunward')) {
+          return { state: 'reward-claimed', kind: 'reward', disabled: false, description: '奖励已领取，可再次查看', ariaLabel: '奖励入口“向阳”，奖励已领取，可再次查看' };
+        }
+        return { state: 'reward-locked', kind: 'reward', disabled: true, description: '通过新手教程2解锁', ariaLabel: '奖励入口“向阳”，未解锁，通过新手教程2解锁' };
+      }
+      return { state: 'coming-soon', kind: 'none', disabled: true, description: '敬请期待', ariaLabel: '第' + (i + 1) + '格，敬请期待' };
     }
 
-    function focusRecommendedCard() {
-      const available = levelCards.find(card => !card.disabled && card.dataset.state === 'available');
-      const open = levelCards.filter(card => !card.disabled);
-      const target = available || open[open.length - 1];
-      if (target) target.focus({ preventScroll: true });
+    function recommendedCellIndex() {
+      if (saveState.unlocked[1] && !saveState.passed[1]) return 1;
+      if (saveState.unlocked[0] && !saveState.passed[0]) return 0;
+      if (ownsSkin('sunward')) return 2;
+      if (saveState.passed[0]) return 1;
+      return 0;
+    }
+
+    function updateGridInfo() {
+      const index = hoverCellIndex >= 0 ? hoverCellIndex : activeCellIndex;
+      gridInfo.textContent = cellModel(index).description;
+    }
+
+    function syncCellTabStops() {
+      for (let i = 0; i < cellElements.length; i++) cellElements[i].tabIndex = i === activeCellIndex ? 0 : -1;
+    }
+
+    function refreshSelectGrid() {
+      for (let i = 0; i < cellElements.length; i++) {
+        const model = cellModel(i);
+        const el = cellElements[i];
+        el.dataset.state = model.state;
+        el.setAttribute('aria-label', model.ariaLabel);
+        if (model.disabled) el.setAttribute('aria-disabled', 'true');
+        else el.removeAttribute('aria-disabled');
+      }
+      const cleared = (saveState.passed[0] ? 1 : 0) + (saveState.passed[1] ? 1 : 0);
+      selectProgress.textContent = '已通过 ' + cleared + ' / 2';
+      syncCellTabStops();
+      updateGridInfo();
+    }
+
+    function setActiveCell(index, focusIt) {
+      activeCellIndex = Math.max(0, Math.min(14, index));
+      syncCellTabStops();
+      updateGridInfo();
+      if (focusIt && cellElements[activeCellIndex]) cellElements[activeCellIndex].focus({ preventScroll: true });
+    }
+
+    function activateCell(index) {
+      if (currentScreen !== 'select') return;
+      const model = cellModel(index);
+      updateGridInfo();
+      if (model.disabled) return;
+      if (model.kind === 'level') startLevel(model.levelIndex);
+      else if (model.kind === 'reward' && ownsSkin('sunward')) openRewardResult('reopen');
+    }
+
+    function buildLevelGrid() {
+      for (let i = 0; i < 15; i++) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'level-cell';
+        button.id = 'level-cell-' + (i + 1);
+        button.dataset.cellIndex = String(i);
+        button.textContent = String(i + 1);
+        button.addEventListener('click', () => { if (currentScreen === 'select') activateCell(i); });
+        button.addEventListener('focus', () => { if (currentScreen === 'select' && activeCellIndex !== i) setActiveCell(i, false); });
+        button.addEventListener('pointermove', () => { if (currentScreen === 'select' && hoverCellIndex !== i) { hoverCellIndex = i; updateGridInfo(); } });
+        button.addEventListener('pointerleave', () => { if (currentScreen === 'select' && hoverCellIndex === i) { hoverCellIndex = -1; updateGridInfo(); } });
+        button.addEventListener('pointerdown', () => { if (currentScreen === 'select') { hoverCellIndex = i; setActiveCell(i, false); } });
+        gridEl.appendChild(button);
+        cellElements.push(button);
+      }
+      refreshSelectGrid();
+    }
+
+    /* —— 皮肤页：预览选择(skinPreviewId) ≠ 实际穿戴(save.equippedSkin) —— */
+    function syncSkinView() {
+      const selected = skinDefinition(skinPreviewId);
+      const selectedOwned = ownsSkin(selected.id);
+      skinPreviewName.textContent = selected.name;
+      skinPreviewState.textContent = selectedOwned ? '当前预览' : '未获得';
+      for (const button of skinOptionButtons) {
+        const id = button.dataset.skin;
+        button.setAttribute('aria-pressed', String(id === skinPreviewId));
+        button.classList.toggle('is-locked', id === 'sunward' && !ownsSkin('sunward'));
+      }
+      skinUsedDefault.hidden = saveState.equippedSkin !== 'default';
+      skinUsedSunward.hidden = saveState.equippedSkin !== 'sunward';
+      skinUnownedSunward.hidden = ownsSkin('sunward');
+      const already = skinPreviewId === saveState.equippedSkin;
+      skinEquipButton.disabled = !selectedOwned || already;
+      skinEquipButton.textContent = (selectedOwned && already) ? '已穿戴' : '穿戴';
+      skinHint.textContent = !selectedOwned ? '通过新手教程2获得'
+        : (already ? '' : '按 Enter 或点击“穿戴”确认');
+    }
+
+    function selectSkinPreview(id, focusIt) {
+      if (!SKIN_IDS.includes(id)) return false;
+      skinPreviewId = id;
+      syncSkinView();
+      if (focusIt) {
+        const option = skinOptionButtons.find(button => button.dataset.skin === id);
+        if (option) option.focus({ preventScroll: true });
+      }
+      return true;
+    }
+
+    function cycleSkinPreview(delta) {
+      if (currentScreen !== 'skin') return;
+      const index = Math.max(0, SKIN_IDS.indexOf(skinPreviewId));
+      const next = (index + delta + SKIN_IDS.length) % SKIN_IDS.length;
+      selectSkinPreview(SKIN_IDS[next], true);
+    }
+
+    function equipSkin(id) {
+      if (!ownsSkin(id)) return false;
+      if (saveState.equippedSkin !== id) saveState = saveStore.set({ equippedSkin: id });
+      return true;
+    }
+
+    function equipPreviewSkin() {
+      if (currentScreen !== 'skin' || !ownsSkin(skinPreviewId)) return false;
+      equipSkin(skinPreviewId);
+      syncSkinView();
+      drawSkinPage(performance.now());
+      const option = skinOptionButtons.find(button => button.dataset.skin === skinPreviewId);
+      if (option) option.focus({ preventScroll: true });
+      return true;
+    }
+
+    function showSkin(options) {
+      clearSessionForMenu();
+      setScreen('skin');
+      const requested = options && options.preview;
+      skinPreviewId = SKIN_IDS.includes(requested) ? requested : saveState.equippedSkin;
+      syncSkinView();
+      drawSkinPage(performance.now());
+      const option = skinOptionButtons.find(button => button.dataset.skin === skinPreviewId);
+      if (option) option.focus({ preventScroll: true });
+    }
+
+    /* —— 共享皮肤角色的菜单画布应用 —— */
+    function drawHomeSkin(now) {
+      const ctx = homeSkinCanvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(2, 0, 0, 2, 0, 0);
+      ctx.clearRect(0, 0, cfg.view.width, cfg.view.height);
+      const still = prefersReducedMotion();
+      const time = now / 1000;
+      drawSkinCharacter(ctx, saveState.equippedSkin, {
+        x: 455, y: 448, scale: 2.05, facing: 1, grounded: true,
+        vx: still ? 0 : 130, step: still ? 0 : time * 6.4, time: still ? 0 : time
+      });
+    }
+
+    function paintSkinSample(canvasEl, skinId, options) {
+      const ctx = canvasEl.getContext('2d');
+      if (!ctx) return;
+      const w = canvasEl.width, h = canvasEl.height;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      ctx.strokeStyle = '#d2d2d2'; ctx.lineWidth = Math.max(2, w / 230); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(w * 0.30, h - 17); ctx.lineTo(w * 0.70, h - 17); ctx.stroke();
+      ctx.restore();
+      drawSkinCharacter(ctx, skinId, {
+        x: w / 2, y: options.anchor, scale: options.scale, facing: 1,
+        grounded: true, vx: 0, step: 0, time: options.time
+      }, { silhouette: !!options.silhouette });
+    }
+
+    function drawSkinPage(now) {
+      const time = now / 1000;
+      paintSkinSample(skinPreviewCanvas, skinPreviewId, { anchor: 300, scale: 3.55, time, silhouette: !ownsSkin(skinPreviewId) });
+      paintSkinSample(skinThumbDefault, 'default', { anchor: 170, scale: 1.92, time, silhouette: false });
+      paintSkinSample(skinThumbSunward, 'sunward', { anchor: 170, scale: 1.92, time, silhouette: !ownsSkin('sunward') });
+    }
+
+    /* —— 奖励页：先保存奖励；跳过/减动效直接显示结果；重播不改存档 —— */
+    function syncRewardDom() {
+      if (!reward) return;
+      const intro = reward.mode === 'intro';
+      const elapsed = intro ? Math.max(0, (performance.now() - reward.start) / 1000) : Infinity;
+      const showTitle = !intro || elapsed >= 1.2;
+      const showActions = !intro || elapsed >= 1.8;
+      rewardKicker.hidden = !showTitle;
+      rewardTitle.hidden = !showTitle;
+      rewardActions.hidden = !showActions;
+      rewardSkipButton.hidden = !intro;
+      rewardReplayButton.hidden = !(reward.mode === 'result' && reward.source === 'reopen');
+    }
+
+    function drawRewardStar(ctx, x, y, size, white, rotation) {
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(rotation || 0);
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 ? size * 0.34 : size;
+        const a = i * Math.PI / 4 - Math.PI / 2;
+        ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fillStyle = white ? '#ffffff' : '#101010';
+      ctx.fill();
+      if (white) { ctx.lineWidth = Math.max(1.5, size * 0.18); ctx.strokeStyle = '#101010'; ctx.stroke(); }
+      ctx.restore();
+    }
+
+    function drawRewardStars(ctx, elapsed) {
+      const q = clamp((elapsed - 1.2) / 0.6, 0, 1);
+      if (q <= 0 || q >= 1) return;
+      const specs = [
+        [-2.55, 170, 9, false], [-0.38, 150, 8, true], [0.42, 188, 10, false], [0.78, 142, 8, true],
+        [1.82, 164, 8, false], [2.42, 185, 9, true], [3.12, 148, 8, false], [4.02, 177, 9, true]
+      ];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - q * q * 0.92);
+      for (let i = 0; i < specs.length; i++) {
+        const sp = specs[i];
+        const dist = 28 + (1 - Math.pow(1 - q, 2)) * sp[1];
+        const x = 600 + Math.cos(sp[0]) * dist;
+        const y = 300 + Math.sin(sp[0]) * dist * 0.68;
+        drawRewardStar(ctx, x, y, sp[2], sp[3], q * 0.8 + i * 0.35);
+      }
+      ctx.restore();
+    }
+
+    function drawRewardScene(now) {
+      if (!reward) return;
+      const ctx = rewardCanvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(2, 0, 0, 2, 0, 0);
+      ctx.clearRect(0, 0, cfg.view.width, cfg.view.height);
+      const H = 432, CX = 600, SCALE = 2.36;
+      const time = now / 1000;
+      const elapsed = reward.mode === 'intro' ? Math.max(0, (now - reward.start) / 1000) : Infinity;
+      ctx.fillStyle = '#101010';
+
+      if (reward.mode === 'intro' && elapsed < 0.4) {
+        // 地面从一整块缩成水平线；白圆脸从线后缓缓升起。
+        const p = clamp(elapsed / 0.4, 0, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        drawSkinCharacter(ctx, 'sunward', {
+          x: CX, y: H + (1 - eased) * 180, scale: SCALE, facing: 1, grounded: true,
+          vx: 0, step: 0, time, squish: 0
+        }, { raysProgress: 0 });
+        const bandTop = 448 - (448 - H) * eased;
+        const bandHeight = 92 * (1 - eased) + 5 * eased;
+        ctx.fillStyle = '#101010'; ctx.fillRect(0, bandTop, 1200, bandHeight);
+        return;
+      }
+
+      let hop = 0, squish = 0, rays = 1, grounded = true, forceBlink;
+      if (reward.mode === 'intro' && elapsed < 1.2) {
+        const q = clamp((elapsed - 0.4) / 0.8, 0, 1);
+        hop = Math.sin(Math.PI * q) * 24;
+        rays = q;
+        grounded = q <= 0 || q >= 1;
+        squish = q > 0.88 ? Math.sin(Math.PI * ((q - 0.88) / 0.12)) * 0.08 : 0;
+        if (q > 0.80 && q < 0.96) forceBlink = true;
+      }
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, 1200, H); ctx.clip();
+      drawSkinCharacter(ctx, 'sunward', {
+        x: CX, y: H - hop, scale: SCALE, facing: 1, grounded, vx: 0, step: 0,
+        time, squish, forceBlink
+      }, { raysProgress: rays });
+      ctx.restore();
+      ctx.fillStyle = '#101010'; ctx.fillRect(180, H - 1, 840, 5);
+      if (reward.mode === 'intro') drawRewardStars(ctx, elapsed);
+    }
+
+    function startRewardIntro(source) {
+      clearSessionForMenu();
+      setScreen('reward');
+      reward = { mode: 'intro', source: source || 'reopen', start: performance.now(), melodyPlayed: false, resultAt: 0 };
+      lastRewardEndReason = '';
+      lastRewardSound = '';
+      syncRewardDom();
+      drawRewardScene(performance.now());
+      if (prefersReducedMotion()) {
+        finishRewardIntro('reduced-motion');
+        return;
+      }
+      rewardSkipButton.focus({ preventScroll: true });
+    }
+
+    function finishRewardIntro(reason) {
+      if (!reward || reward.mode !== 'intro') return;
+      reward.mode = 'result';
+      reward.resultAt = performance.now();
+      lastRewardEndReason = reason || '';
+      if (currentScreen !== 'reward') return;
+      syncRewardDom();
+      drawRewardScene(reward.resultAt);
+      rewardWearButton.focus({ preventScroll: true });
+    }
+
+    function skipRewardIntro() {
+      if (reward && reward.mode === 'intro') finishRewardIntro('skip');
+    }
+
+    function openRewardResult(source) {
+      clearSessionForMenu();
+      setScreen('reward');
+      reward = { mode: 'result', source: source || 'reopen', start: performance.now(), resultAt: performance.now(), melodyPlayed: true };
+      lastRewardEndReason = '';
+      syncRewardDom();
+      drawRewardScene(performance.now());
+      rewardWearButton.focus({ preventScroll: true });
+    }
+
+    function updateRewardFrame(now) {
+      if (!reward) return;
+      if (reward.mode === 'intro') {
+        const elapsed = Math.max(0, (now - reward.start) / 1000);
+        if (elapsed >= 1.2 && !reward.melodyPlayed) {
+          reward.melodyPlayed = true;
+          const melodyStarted = audio.playReward();
+          lastRewardSound = melodyStarted ? 'played' : (audio.isEnabled() ? 'unavailable' : 'muted');
+        }
+        syncRewardDom();
+        drawRewardScene(now);
+        if (elapsed >= cfg.reward.introDuration) finishRewardIntro('complete');
+      } else {
+        drawRewardScene(now);
+      }
     }
 
     function showHome() {
       clearSessionForMenu();
       setScreen('home');
       startButton.focus({ preventScroll: true });
+      drawHomeSkin(performance.now());
     }
 
-    function showSelect() {
+    function showSelect(options) {
       clearSessionForMenu();
       setScreen('select');
-      refreshSelectCards();
-      focusRecommendedCard();
+      activeCellIndex = options && Number.isInteger(options.focusCell) ? Math.max(0, Math.min(14, options.focusCell)) : recommendedCellIndex();
+      hoverCellIndex = -1;
+      refreshSelectGrid();
+      setActiveCell(activeCellIndex, true);
     }
 
+    /* —— 覆盖层（暂停 / 失败 / 常规通关） —— */
     function setOverlayButton(button, label, action) {
       if (label) {
         button.hidden = false;
@@ -1565,13 +2201,13 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       if (session.phase === 'won') {
         if (currentLevelIndex === 0) {
           configureOverlay({
-            kicker: 'LEVEL 01 · CLEAR', title: '第一关通过！', copy: '跨过断崖，稳稳落地。',
-            primary: '进入第二关', primaryAction: 'next',
+            kicker: 'TUTORIAL 01 · CLEAR', title: '新手教程1通过！', copy: '基础移动完成，下一站见。',
+            primary: '进入新手教程2', primaryAction: 'next',
             secondary: '重新挑战', secondaryAction: 'restart',
             tertiary: '返回选关', tertiaryAction: 'select'
           });
         } else {
-          configureOverlay({ title: '第二关通过！', primary: '重新挑战', primaryAction: 'restart', secondary: '返回选关', secondaryAction: 'select' });
+          configureOverlay({ kicker: 'TUTORIAL 02 · CLEAR', title: '新手教程2通过！', primary: '重新挑战', primaryAction: 'restart', secondary: '返回选关', secondaryAction: 'select' });
         }
         return true;
       }
@@ -1624,30 +2260,50 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     }
 
     function markLevelPassed(index) {
+      const firstClear = saveState.passed[index] !== true;
       let changed = false;
-      if (!saveState.passed[index]) { saveState.passed[index] = true; changed = true; }
+      let newlyReward = false;
+      if (firstClear) { saveState.passed[index] = true; changed = true; }
       if (index === 0 && !saveState.unlocked[1]) { saveState.unlocked[1] = true; changed = true; }
-      if (changed) {
-        saveState = saveStore.set({ passed: saveState.passed, unlocked: saveState.unlocked });
-        refreshSelectCards();
+      if (firstClear && index === 1 && !ownsSkin('sunward')) {
+        // 先保存奖励，再去奖励页：动画期间刷新不会丢奖，也不会再次发奖。
+        saveState.ownedSkins = ['default', 'sunward'];
+        saveState.rewardShown = true;
+        changed = true; newlyReward = true;
       }
+      if (changed) {
+        saveState = saveStore.set({
+          passed: saveState.passed,
+          unlocked: saveState.unlocked,
+          ownedSkins: saveState.ownedSkins,
+          rewardShown: saveState.rewardShown
+        });
+        refreshSelectGrid();
+      }
+      return { changed, newlyReward };
     }
 
     function handleEvents(events, now) {
       if (!events.length) return;
       audio.handle(events);
+      let newlyReward = false;
       for (const event of events) {
         if (event.type === 'fail' || event.type === 'win') input.clear();
-        if (event.type === 'win') markLevelPassed(currentLevelIndex);
+        if (event.type === 'win') {
+          const result = markLevelPassed(currentLevelIndex);
+          if (result.newlyReward) newlyReward = true;
+        }
         renderer.notify(event, now);
       }
       syncOverlay();
+      if (newlyReward) pendingRewardAt = now + cfg.reward.afterWinDelay * 1000;
       if (events.some(e => e.type === 'win')) lastPercent = -1;
     }
 
     function loadLevel(index) {
       const map = LEVELS[index];
       if (!map) return false;
+      pendingRewardAt = 0;
       setScreen('play');
       currentLevelIndex = index;
       liveApp.levelIndex = index;
@@ -1662,7 +2318,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       lastCoinStatusKey = null;
       veil.hidden = true;
       canvas.setAttribute('aria-label', map.ariaLabel);
-      progressTrack.setAttribute('aria-label', (index === 0 ? '第一关' : '第二关') + '行进进度');
+      progressTrack.setAttribute('aria-label', (index === 0 ? '新手教程1' : '新手教程2') + '行进进度');
       updateHud(session.inspect());
       syncOverlay();
       focusCanvas();
@@ -1729,14 +2385,26 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       }
     }
 
+    function focusCanvas() { canvas.focus({ preventScroll: true }); }
+
     startButton.addEventListener('click', () => { if (currentScreen === 'home') showSelect(); });
+    skinButton.addEventListener('click', () => { if (currentScreen === 'home') showSkin(); });
     selectHomeButton.addEventListener('click', showHome);
+    skinHomeButton.addEventListener('click', () => { if (currentScreen === 'skin') showHome(); });
     selectLevelButton.addEventListener('click', () => { if (currentScreen === 'play') showSelect(); });
-    for (let i = 0; i < levelCards.length; i++) {
-      levelCards[i].addEventListener('click', () => {
-        if (currentScreen === 'select') startLevel(i);
-      });
+    skinEquipButton.addEventListener('click', () => { if (currentScreen === 'skin') equipPreviewSkin(); });
+    for (const option of skinOptionButtons) {
+      option.addEventListener('click', () => { if (currentScreen === 'skin') selectSkinPreview(option.dataset.skin, true); });
     }
+    rewardSkipButton.addEventListener('click', skipRewardIntro);
+    rewardWearButton.addEventListener('click', () => {
+      if (currentScreen !== 'reward') return;
+      equipSkin('sunward');
+      showHome();
+    });
+    rewardViewSkinButton.addEventListener('click', () => { if (currentScreen === 'reward') showSkin({ preview: 'sunward' }); });
+    rewardBackButton.addEventListener('click', () => { if (currentScreen === 'reward') showSelect({ focusCell: 2 }); });
+    rewardReplayButton.addEventListener('click', () => { if (currentScreen === 'reward') startRewardIntro('reopen'); });
 
     resetButton.addEventListener('click', restartCurrentLevel);
     for (const button of [resumeButton, replayButton, overlaySelectButton]) {
@@ -1777,7 +2445,46 @@ body:not([data-screen="play"]) .play-only{display:none!important}
         }
         return;
       }
-      if (currentScreen === 'select') return;
+      if (currentScreen === 'select') {
+        if (code === 'Escape') {
+          if (!event.repeat) { event.preventDefault(); showHome(); }
+          return;
+        }
+        if (!event.repeat && (code === 'ArrowLeft' || code === 'ArrowRight' || code === 'ArrowUp' || code === 'ArrowDown')) {
+          let next = activeCellIndex;
+          if (code === 'ArrowLeft' && activeCellIndex % 5 > 0) next -= 1;
+          else if (code === 'ArrowRight' && activeCellIndex % 5 < 4) next += 1;
+          else if (code === 'ArrowUp' && activeCellIndex >= 5) next -= 5;
+          else if (code === 'ArrowDown' && activeCellIndex < 10) next += 5;
+          if (next !== activeCellIndex) setActiveCell(next, true);
+          return;
+        }
+        return;
+      }
+      if (currentScreen === 'skin') {
+        if (code === 'Escape') {
+          if (!event.repeat) { event.preventDefault(); showHome(); }
+          return;
+        }
+        if (!event.repeat && (code === 'ArrowLeft' || code === 'ArrowRight')) {
+          event.preventDefault();
+          cycleSkinPreview(code === 'ArrowRight' ? 1 : -1);
+          return;
+        }
+        if (code === 'Enter' && !event.repeat && event.target && typeof event.target.closest === 'function' && event.target.closest('.skin-option')) {
+          event.preventDefault();
+          equipPreviewSkin();
+        }
+        return;
+      }
+      if (currentScreen === 'reward') {
+        if (code === 'Escape' && !event.repeat) {
+          event.preventDefault();
+          if (reward && reward.mode === 'intro') skipRewardIntro();
+          else if (reward && reward.mode === 'result') showSelect({ focusCell: 2 });
+        }
+        return;
+      }
       if (code === 'KeyR') {
         if (!event.repeat) {
           event.preventDefault(); flashKey(code, true);
@@ -1814,6 +2521,11 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     function frame(now) {
       const elapsedSeconds = Math.max(0, (now - last) / 1000);
       last = now;
+      if (pendingRewardAt && now >= pendingRewardAt) {
+        const wasWon = currentScreen === 'play' && session && session.phase === 'won';
+        pendingRewardAt = 0;
+        if (wasWon) startRewardIntro('first');
+      }
       if (currentScreen === 'play' && session) {
         if (session.phase === 'playing') {
           accumulator += Math.min(elapsedSeconds, cfg.time.maxFrame);
@@ -1829,16 +2541,30 @@ body:not([data-screen="play"]) .play-only{display:none!important}
         } else accumulator = 0;
         const snapshot = session.inspect();
         updateHud(snapshot);
-        renderer.render(snapshot, now);
-      } else accumulator = 0;
+        renderer.render(snapshot, now, saveState.equippedSkin);
+      } else {
+        accumulator = 0;
+        if (currentScreen === 'home') drawHomeSkin(now);
+        else if (currentScreen === 'skin') drawSkinPage(now);
+        else if (currentScreen === 'reward' && reward) updateRewardFrame(now);
+      }
       requestAnimationFrame(frame);
     }
 
+    buildLevelGrid();
     syncAudio();
     syncFullscreen();
     setScreen('home');
-    refreshSelectCards();
-    startButton.focus({ preventScroll: true });
+    refreshSelectGrid();
+    if (ownsSkin('sunward') && !saveState.rewardShown) {
+      // V1.2 已通过第二关的旧档：首次升级补发并展示一次奖励。
+      saveState = saveStore.set({ rewardShown: true });
+      refreshSelectGrid();
+      startRewardIntro('migration');
+    } else {
+      startButton.focus({ preventScroll: true });
+      drawHomeSkin(performance.now());
+    }
     requestAnimationFrame(frame);
     document.documentElement.dataset.gameReady = 'true';
   }
@@ -1857,11 +2583,17 @@ body:not([data-screen="play"]) .play-only{display:none!important}
     const veil = $('veil');
     const resume = $('resume');
     const replay = $('replay');
-    const extra = $('overlay-select');
+    const extraButton = $('overlay-select');
     const kicker = $('veil-kicker');
     const copy = $('veil-copy');
     const coinStatus = $('coin-status');
     const reset = $('reset');
+    const extra = liveApp.getExtra();
+    const rewardEls = {
+      skip: $('reward-skip'), actions: $('reward-actions'), title: $('reward-title'), kicker: $('reward-kicker'),
+      wear: $('reward-wear'), viewSkin: $('reward-view-skin'), back: $('reward-back'), replay: $('reward-replay')
+    };
+    const activeElement = document.activeElement;
     snapshot.screen = liveApp.screen;
     snapshot.levelIndex = liveApp.levelIndex;
     snapshot.input = liveApp.input.inspect();
@@ -1878,9 +2610,9 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       secondaryVisible: !veil.hidden && !replay.hidden,
       secondaryText: veil.hidden || replay.hidden ? '' : replay.textContent.trim(),
       secondaryAction: veil.hidden || replay.hidden ? '' : (replay.dataset.action || ''),
-      tertiaryVisible: !veil.hidden && !extra.hidden,
-      tertiaryText: veil.hidden || extra.hidden ? '' : extra.textContent.trim(),
-      tertiaryAction: veil.hidden || extra.hidden ? '' : (extra.dataset.action || ''),
+      tertiaryVisible: !veil.hidden && !extraButton.hidden,
+      tertiaryText: veil.hidden || extraButton.hidden ? '' : extraButton.textContent.trim(),
+      tertiaryAction: veil.hidden || extraButton.hidden ? '' : (extraButton.dataset.action || ''),
       progressText: $('progress-value').textContent,
       coinStatusText: coinStatus.hidden ? '' : coinStatus.textContent,
       restartButtonText: reset.innerText.trim(),
@@ -1888,13 +2620,68 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       screen: liveApp.screen,
       homeHidden: $('home-view').hidden,
       selectHidden: $('select-view').hidden,
+      skinHidden: $('skin-view').hidden,
+      rewardHidden: $('reward-view').hidden,
       startButtonText: $('start-button').textContent.trim(),
+      skinButtonText: $('skin-button').textContent.trim(),
       selectTitle: $('select-view').hidden ? '' : $('select-heading').textContent,
-      levelCards: [0, 1, 2].map(i => {
-        const el = $('level-card-' + i);
-        return { id: el.id, text: el.textContent.replace(/\s+/g, ' ').trim(), state: el.dataset.state || '', disabled: el.disabled, tabIndex: el.tabIndex };
-      })
+      selectProgressText: $('select-progress').textContent,
+      gridInfoText: $('grid-info').textContent,
+      gridCellCount: document.querySelectorAll('#level-grid .level-cell').length,
+      gridCells: Array.from(document.querySelectorAll('#level-grid .level-cell')).map((el, i) => ({
+        index: i + 1,
+        text: el.textContent.trim(),
+        state: el.dataset.state || '',
+        ariaLabel: el.getAttribute('aria-label') || '',
+        ariaDisabled: el.getAttribute('aria-disabled'),
+        tabIndex: el.tabIndex,
+        nativeDisabled: el.disabled,
+        rect: (() => { const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height) }; })()
+      })),
+      legendLabels: Array.from(document.querySelectorAll('.level-legend .legend-item')).map(el => el.textContent.trim()),
+      activeElementId: activeElement && activeElement.id ? activeElement.id : '',
+      activeElementText: activeElement ? String(activeElement.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80) : '',
+      skin: {
+        previewName: $('skin-preview-name').textContent.trim(),
+        previewState: $('skin-preview-state').textContent.trim(),
+        hint: $('skin-hint').textContent.trim(),
+        equipText: $('skin-equip').textContent.trim(),
+        equipDisabled: $('skin-equip').disabled,
+        previewId: extra.skinPreviewId,
+        equippedId: snapshot.save.equippedSkin,
+        ownedSkins: snapshot.save.ownedSkins.slice(),
+        options: ['default', 'sunward'].map(id => {
+          const btn = $('skin-option-' + id);
+          return {
+            id,
+            pressed: btn.getAttribute('aria-pressed'),
+            lockedClass: btn.classList.contains('is-locked'),
+            name: btn.querySelector('.skin-option-name').textContent.trim(),
+            usedVisible: !$('skin-used-' + id).hidden,
+            unownedVisible: id === 'sunward' ? !$('skin-unowned-sunward').hidden : false
+          };
+        })
+      },
+      reward: {
+        mode: extra.reward ? extra.reward.mode : '',
+        source: extra.reward ? extra.reward.source : '',
+        elapsedSeconds: extra.reward ? extra.reward.elapsedSeconds : 0,
+        melodyPlayed: extra.reward ? extra.reward.melodyPlayed : false,
+        pending: extra.pendingReward,
+        endReason: extra.lastRewardEndReason,
+        soundOutcome: extra.lastRewardSound,
+        kickerVisible: !rewardEls.kicker.hidden,
+        titleVisible: !rewardEls.title.hidden,
+        actionsVisible: !rewardEls.actions.hidden,
+        skipVisible: !rewardEls.skip.hidden,
+        titleText: rewardEls.title.textContent,
+        buttonTexts: [rewardEls.wear, rewardEls.viewSkin, rewardEls.back, rewardEls.replay].map(el => (el.hidden ? '' : el.textContent.trim())),
+        replayVisible: !rewardEls.replay.hidden
+      },
+      reducedMotion: extra.reducedMotion,
+      saveAvailable: liveApp.saveAvailable()
     };
+    snapshot.extra = extra;
     return deepFreeze(snapshot);
   }
 
@@ -1902,7 +2689,7 @@ body:not([data-screen="play"]) .play-only{display:none!important}
 
   Object.defineProperty(root, 'ZouYou', {
     value: Object.freeze({
-      version: '1.2.0',
+      version: '1.3.0',
       cfg,
       levels: LEVELS,
       buildSolids,
@@ -1919,6 +2706,9 @@ body:not([data-screen="play"]) .play-only{display:none!important}
       defaultSave,
       normalizeSave,
       createSaveStore,
+      skins: SKINS,
+      skinIds: SKIN_IDS,
+      drawSkinCharacter,
       inspect: browserInspect
     }),
     enumerable: true,

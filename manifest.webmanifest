@@ -2,7 +2,7 @@
   "id": "./",
   "name": "向右走！｜双关卡",
   "short_name": "向右走！",
-  "description": "黑白手绘风横版网页小游戏：跨过断崖、收集金币。",
+  "description": "黑白手绘风横版网页小游戏：两个新手教程、15格选关与“向阳”皮肤奖励。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
@@ -10,10 +10,28 @@
   "orientation": "landscape",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
-  "categories": ["games"],
+  "categories": [
+    "games"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": []
 }

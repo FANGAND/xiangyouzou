@@ -1,7 +1,7 @@
 'use strict';
 
 // 站点离线外壳：在线优先拿最新版本，断网时回退到同源缓存。
-const CACHE_NAME = 'xiangyouzou-v1.2.0-site-2';
+const CACHE_NAME = 'xiangyouzou-v1.3.0-site-1';
 const APP_SHELL = [
   './',
   './index.html',
